@@ -563,12 +563,7 @@
       <p>Hard moments from work are often stored as vivid pictures, which is why they can replay later. A visual puzzle played soon afterward competes for the same mental space, so the picture is stored less sharply.</p>
       <p>In a randomized trial, ICU staff briefly pictured one unwanted memory from work, then played a falling block game. A trained person guided the first session. They had fewer unwanted memories over the following weeks than staff who were still waiting to start. Two later trials with healthcare workers also found fewer unwanted memories.</p>
       <p class="muted">Optional and private. Nothing about the case is recorded.</p>
-      <div class="field"><span>How long is your break?</span>
-        <div class="scale" role="radiogroup" aria-label="Session length">
-          <label><input type="radio" name="rsLen" value="10"><span>10 min</span></label>
-          <label><input type="radio" name="rsLen" value="20" checked><span>20 min</span></label>
-        </div>
-      </div>
+      <p>You'll play for 20 minutes. Stop anytime.</p>
       <button class="primary" onclick="resetCue()">Begin</button>
     </div>
     <div id="rs1" class="card" style="display:none;">
@@ -948,7 +943,7 @@
   Developed by Michael S. Kutner, MD, Director of Burn Anesthesia, Connecticut Burn Center, and Coordinator, Yale Anesthesiology Residency Burn Elective<br>
   <a href="#" onclick="showSection('about'); return false;">About</a> · <a href="#" onclick="showSection('references'); return false;">References</a> · <a href="#" onclick="openDisclaimer(); return false;">Disclaimer</a> · <a href="#" onclick="reportProblem(); return false;">Report a problem</a><br>
   <a href="./">Back to the two doors</a><br>
-  Version 2.1, updated December 26, 2026
+  Version 2.2, updated December 26, 2026
 </footer>
 
 <div class="match-show" id="disclaimer" hidden onclick="if (event.target === this) closeDisclaimer()">
@@ -1530,7 +1525,7 @@
   function resetIntro() { if (tb) tb.running = false; clearInterval(tbCue); rsShow(0); }
 
   function resetCue() {
-    const minutes = Number((document.querySelector('input[name="rsLen"]:checked') || {}).value || 20);
+    const minutes = 20;
     rsShow(1);
     let n = 10;
     document.getElementById('rsCueTimer').textContent = n;
