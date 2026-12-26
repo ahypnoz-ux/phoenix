@@ -274,6 +274,11 @@
     h1 { font-size: 1.6rem; }
   }
 
+  /* Parts that are turned off while data collection is off */
+  .is-off { background: var(--inset) !important; box-shadow: none !important; cursor: not-allowed; }
+  .is-off :disabled, .is-off .scale label, button.is-off .tile-ico, :disabled.off-field { opacity: 0.5; cursor: not-allowed; }
+  .off-note { display: block; color: var(--muted); font-size: 0.95rem; font-weight: 600; margin: 6px 0 12px; }
+
   /* ===== Yale academic design layer ===== */
   body { font-family: var(--sans); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
   h1 { font-family: var(--serif); font-weight: 400; font-size: 2.15rem; line-height: 1.15; color: var(--primary); letter-spacing: -0.01em; margin-bottom: 10px; }
@@ -409,7 +414,7 @@
     <div class="tile-grid">
       <button class="tile" onclick="showSection('reset')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span><span class="tile-body"><h3>Reset</h3><p>Bring the hardest moment to mind briefly, then play a visual block game for 10 or 20 minutes.</p></span></button>
       <button class="tile" onclick="showSection('rewards')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></svg></span><span class="tile-body"><h3>Highlight reel</h3><p>The treasure chest and Match the moments: reminders of what you handle well every day.</p></span></button>
-      <button class="tile" onclick="goShare()"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span><span class="tile-body"><h3>Share a moment</h3><p>Pass on thanks or a colleague's good work, anonymously, for the team deck.</p></span></button>
+      <button class="tile" id="shareTile" onclick="goShare()"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span><span class="tile-body"><h3>Share a moment</h3><p>Pass on thanks or a colleague's good work, anonymously, for the team deck.</p></span></button>
     </div>
   </section>
 
@@ -489,7 +494,7 @@
         <div class="item"><p>How are you feeling now?</p>
           <div id="feelAfterScale"></div>
         </div>
-        <button class="secondary" style="margin-top:12px;" onclick="saveFeeling()">Save my ratings</button>
+        <button class="secondary" id="feelSave" style="margin-top:12px;" onclick="saveFeeling()">Save my ratings</button>
         <div id="feelMsg" class="msg"></div>
 
     <details class="card" open style="margin-top:20px;">
@@ -502,7 +507,7 @@
           <p class="muted" style="margin-bottom:0;">What it is not: therapy, a review of what went wrong, or a retelling of the details. No one has to speak, and passing is always fine. <a href="#" onclick="showSection('references'); return false;" style="color:var(--primary);">See the evidence</a></p>
         </details>
 
-        <div class="script" style="margin-top:18px;">
+        <div class="script" id="logCard" style="margin-top:18px;">
           <strong>Leader: log this round</strong><br>
           <span class="muted">Counts only. Nothing said in the round is recorded.</span>
           <div class="field-row" style="margin-top:12px;">
@@ -954,8 +959,12 @@
   // ===== Measurement configuration =====
   // endpoint: web address of the receiver that stores anonymous records
   // (for example a Google Apps Script web app or a REDCap relay).
-  // Leave blank and all data stays on this device.
+  //
+  // research: the one switch for collecting data. Keep it false until the IRB approves.
+  // While it is false, or while endpoint is blank, nothing is saved for a study or sent.
+  // Before turning it on, add the consent wording the IRB approved.
   const CONFIG = {
+    research: false,
     endpoint: '',
     sites: ['Bridgeport', 'Milford', 'Park Avenue'],
     roles: ['Attending', 'Resident or fellow', 'CRNA or SRNA', 'Nurse', 'Other'],
@@ -988,21 +997,33 @@
   };
   const today = () => new Date().toISOString().slice(0, 10);
 
-  // Every record carries only the date and ratings or counts. No identifiers.
+  const collecting = () => CONFIG.research === true && !!CONFIG.endpoint;
+  const QUEUE = 'phoenixStudyQueue';
+  // Erase the waiting list kept by earlier versions, so old entries can never be sent.
+  // While collection is off, erase any study list as well.
+  function clearOldRecords() {
+    try {
+      localStorage.removeItem('phoenixQueue');
+      if (!collecting()) localStorage.removeItem(QUEUE);
+    } catch (e) {}
+  }
+
+  // Study records, kept only while collection is on. Ratings, counts, and any moment a person chooses to share.
   function track(type, data) {
-    const q = store.get('phoenixQueue', []);
+    if (!collecting()) return;
+    const q = store.get(QUEUE, []);
     q.push(Object.assign({ app: 'phoenix', v: 2, type, date: today() }, data || {}));
-    store.set('phoenixQueue', q);
+    store.set(QUEUE, q);
     flush();
   }
   let flushing = false;
   function flush() {
-    if (!CONFIG.endpoint || flushing) return;
-    const q = store.get('phoenixQueue', []);
+    if (!collecting() || flushing) return;
+    const q = store.get(QUEUE, []);
     if (!q.length) return;
     flushing = true;
     fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ records: q }) })
-      .then(res => { if (!res.ok) throw new Error('relay ' + res.status); const rest = store.get('phoenixQueue', []).slice(q.length); store.set('phoenixQueue', rest); })
+      .then(res => { if (!res.ok) throw new Error('relay ' + res.status); const rest = store.get(QUEUE, []).slice(q.length); store.set(QUEUE, rest); })
       .catch(() => {})
       .finally(() => { flushing = false; renderSync(); });
   }
@@ -1031,16 +1052,18 @@
   function clearRadios(ids) { ids.forEach(id => document.querySelectorAll(`input[name="${id}"]`).forEach(r => r.checked = false)); }
 
   function renderSync() {
-    const pending = store.get('phoenixQueue', []).length;
-    document.getElementById('syncStatus').innerHTML = CONFIG.endpoint
+    const pending = store.get(QUEUE, []).length;
+    document.getElementById('syncStatus').innerHTML = collecting()
       ? `Responses are sent anonymously.${pending ? ` ${pending} waiting to send.` : ''}`
-      : 'Data collection is not connected yet, so responses stay on this device.';
+      : 'Data collection is off. Nothing is sent to anyone. If you check in, only your date, timepoint, and score are kept, on this device, so you can see your own history.';
   }
 
 
   function submitCheckin() {
     const meta = { timepoint: document.getElementById('ciTime').value, site: document.getElementById('ciSite').value, role: document.getElementById('ciRole').value };
-    if (!meta.timepoint || !meta.site || !meta.role) { setMsg('ciMsg', 'Choose a timepoint, site, and role.', false); return; }
+    if (!meta.timepoint || (collecting() && (!meta.site || !meta.role))) {
+      setMsg('ciMsg', collecting() ? 'Choose a timepoint, site, and role.' : 'Choose a timepoint.', false); return;
+    }
     const answers = {};
     const allItems = CHECKIN.concat(...CONFIG.instruments.map(i => i.items));
     for (const it of allItems) {
@@ -1058,12 +1081,13 @@
     renderHistory();
     const el = document.getElementById('ciMsg');
     el.className = 'msg ok';
-    el.innerHTML = 'Check in submitted. Thank you. If any of this felt heavy, confidential support is listed under <a href="#" onclick="showSection(\'resources\'); return false;" style="color:var(--primary);">Talk to someone</a>. You do not need a crisis to use it.';
+    el.innerHTML = (collecting() ? 'Check in submitted.' : 'Check in saved on this device only.') + ' Thank you. If any of this felt heavy, confidential support is listed under <a href="#" onclick="showSection(\'resources\'); return false;" style="color:var(--primary);">Talk to someone</a>. You do not need a crisis to use it.';
   }
 
 
   const FEEL_LOW = 'Very low', FEEL_HIGH = 'Very good';
   function saveFeeling() {
+    if (!collecting()) return;
     const before = answer('feelBefore'), after = answer('feelAfter');
     if (after === null) { setMsg('feelMsg', 'Choose how you are feeling now.', false); return; }
     track('feeling', { before, after });
@@ -1072,6 +1096,7 @@
   }
 
   function logRound() {
+    if (!collecting()) return;
     const size = Number(document.getElementById('logSize').value);
     const site = document.getElementById('logSite').value;
     const trigger = document.getElementById('logTrigger').value;
@@ -1086,6 +1111,35 @@
     document.getElementById('history').innerHTML = h.length
       ? h.map(r => `<div class="history-row"><span>${r.date} · ${r.timepoint}</span><span style="color:var(--primary);">${r.index.toFixed(1)}</span></div>`).join('')
       : '<p class="muted">No check ins yet. Your baseline is the first step.</p>';
+  }
+
+  // Gray out what cannot be used while data collection is off, and say why.
+  function applySwitch() {
+    if (collecting()) return;
+    const note = text => { const n = document.createElement('span'); n.className = 'off-note'; n.textContent = text; return n; };
+    const off = (el, after, text) => {
+      el.classList.add('is-off');
+      el.querySelectorAll('input, select, textarea, button').forEach(x => { x.disabled = true; });
+      after.after(note(text));
+    };
+    const share = document.getElementById('shareCard');
+    off(share, share.querySelector('h3'), 'Not open yet. There is no way to receive moments right now.');
+    const log = document.getElementById('logCard');
+    off(log, log.querySelector('.muted'), 'Not open yet. Rounds are not being logged right now.');
+    const tile = document.getElementById('shareTile');
+    tile.disabled = true;
+    tile.classList.add('is-off');
+    tile.querySelector('p').textContent = 'Not open yet.';
+    const save = document.getElementById('feelSave');
+    save.disabled = true;
+    save.classList.add('off-field');
+    save.after(note('Saving is off for now. You can still use the scale to notice how you feel.'));
+    ['ciSite', 'ciRole'].forEach(id => {
+      const f = document.getElementById(id);
+      f.disabled = true;
+      f.classList.add('off-field');
+      f.options[0].textContent = 'Not needed now';
+    });
   }
 
   function initMeasure() {
@@ -1390,18 +1444,19 @@
   function escapeHTML(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
   function submitMoment() {
+    if (!collecting()) return;
     const category = document.getElementById('moCat').value;
     const text = document.getElementById('moText').value.trim();
     if (!category || text.length < 10) { setMsg('moMsg', 'Choose a kind of moment and write at least a sentence.', false); return; }
     track('moment_submit', { category, text });
     document.getElementById('moText').value = '';
     document.getElementById('moCat').value = '';
-    setMsg('moMsg', CONFIG.endpoint ? 'Shared. Thank you. It will appear once approved.' : 'Saved on this device. It will be shared once data collection is connected.', true);
+    setMsg('moMsg', 'Shared. Thank you. It will appear once approved.', true);
   }
 
   // Approved team moments from REDCap join the deck.
   function loadTeamMoments() {
-    if (!CONFIG.endpoint) return;
+    if (!collecting()) return;
     fetch(CONFIG.endpoint).then(r => r.ok ? r.json() : []).then(list => {
       if (!Array.isArray(list)) return;
       list.forEach(m => {
@@ -1652,9 +1707,11 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden && tb && tb.running && !tb.paused) togglePause(); });
 
   // Init
+  clearOldRecords();
   loadTeamMoments();
   newGame();
   initMeasure();
+  applySwitch();
   showSection('home');
 </script>
 </body>
