@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phoenix, Occupational Mental Health for the Burn Team</title>
+<style>
+  :root {
+    --bg: #F6F7F9; --surface: #FFFFFF; --card: #FFFFFF; --inset: #F1F4F8;
+    --ink: #0F1B2D; --text: #2F3B4C; --muted: #5E6A79; --border: #DDE3EA;
+    --primary: #00356B; --btn: #00356B; --btn-hover: #002550; --intensity: #286DC0;
+    --gray: #978D85; --accent: #C2571E; --success: #2E7D55; --danger: #B4412F;
+    --shadow: 0 1px 2px rgba(15,27,45,0.05), 0 6px 18px rgba(15,27,45,0.05);
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B1520; --surface: #0F1C2B; --card: #13202E; --inset: #0D1824;
+      --ink: #EEF2F5; --text: #D3DBE4; --muted: #95A2AF; --border: #22344A;
+      --primary: #7FB2EE; --btn: #286DC0; --btn-hover: #3A7FD2; --intensity: #7FB2EE;
+      --accent: #E3884F; --success: #7CC5A0; --danger: #E7937E; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1520; --surface: #0F1C2B; --card: #13202E; --inset: #0D1824;
+    --ink: #EEF2F5; --text: #D3DBE4; --muted: #95A2AF; --border: #22344A;
+    --primary: #7FB2EE; --btn: #286DC0; --btn-hover: #3A7FD2; --intensity: #7FB2EE;
+    --accent: #E3884F; --success: #7CC5A0; --danger: #E7937E; --shadow: none;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { color-scheme: light dark; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 101; background: var(--surface); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+  }
+  .cta { display: block; width: 100%; padding: 16px 20px; font-size: 1.05rem; margin: 4px 0 8px; }
+  .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 8px; }
+  .tile { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; color: inherit; font: inherit; cursor: pointer; transition: border-color 0.15s; }
+  .tile:hover { border-color: var(--primary); }
+  .tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .tile h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .tile p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .back { background: none; border: none; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; padding: 4px 0; margin-bottom: 10px; }
+  .back:hover { color: var(--ink); }
+  .support-line { margin-top: 28px; text-align: center; color: var(--muted); }
+  .support-line a { color: var(--primary); }
+  #shareCard { scroll-margin-top: 150px; }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 2rem; font-weight: 600; margin-bottom: 8px; }
+  h2 { font-size: 1.4rem; margin: 28px 0 12px; color: var(--ink); }
+  h3 { font-size: 1.1rem; margin: 20px 0 8px; color: var(--primary); }
+  p { margin-bottom: 14px; color: var(--text); }
+  .muted { color: var(--muted); font-size: 0.95rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .hazard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .hazard-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .hazard-card:hover { border-color: var(--primary); }
+  .hazard-card h3 { margin-top: 0; font-size: 1rem; }
+  button.primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  button.primary:hover { filter: brightness(1.1); }
+  button.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .timer {
+    font-size: 3rem;
+    font-weight: 300;
+    text-align: center;
+    margin: 20px 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+  }
+  .step {
+    display: none;
+  }
+  .step.active { display: block; }
+  .script {
+    background: var(--inset);
+    border-left: 3px solid var(--primary);
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 0.98rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .highlight-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    background: var(--inset);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  .resource {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .resource:last-child { border-bottom: none; }
+  .refs { margin-left: 22px; color: var(--text); }
+  .refs li { margin-bottom: 12px; padding-left: 4px; font-size: 0.95rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .refs a { color: var(--primary); }
+  .eap-mail { color: var(--primary); display: inline-block; margin-top: 6px; padding: 4px 0; overflow-wrap: anywhere; }
+  footer a { color: var(--muted); }
+  select, input[type="number"] {
+    width: 100%;
+    background: var(--inset);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  .field { margin-bottom: 14px; }
+  .field > span { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+  .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .item { margin: 18px 0 4px; }
+  .item p { margin-bottom: 8px; color: var(--ink); }
+  .scale { display: flex; gap: 6px; }
+  .scale label {
+    flex: 1;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .scale input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .scale label:has(input:checked) { background: var(--primary); border-color: var(--primary); color: white; }
+  .scale label:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .anchors { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  details.card > summary { cursor: pointer; color: var(--primary); font-weight: 600; font-size: 1.05rem; list-style: none; }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary::after { content: "+"; float: right; color: var(--muted); }
+  details.card[open] > summary::after { content: "\2212"; }
+  details.card[open] > summary { margin-bottom: 12px; }
+  .msg { margin-top: 12px; font-size: 0.95rem; }
+  .msg.ok { color: var(--success); }
+  .msg.err { color: var(--danger); }
+  .history-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .history-row:last-child { border-bottom: none; }
+  .code-chip { display: inline-block; font-size: 1.4rem; letter-spacing: 0.08em; color: var(--primary); margin: 4px 0 10px; }
+  .chest-wrap { text-align: center; }
+  .chest-btn { background: none; border: none; cursor: pointer; padding: 8px; border-radius: 12px; }
+  .chest-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+  .chest-btn svg { width: min(260px, 80vw); height: auto; display: block; margin: 0 auto; }
+  .chest-lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform 0.6s cubic-bezier(.3,1.4,.5,1); }
+  .chest-glow, .chest-spark { opacity: 0; transition: opacity 0.6s ease 0.15s; }
+  .chest-btn:hover .chest-lid { transform: rotate(-3deg); }
+  .open .chest-lid, .open.chest-btn:hover .chest-lid { transform: translateY(-14px) rotate(-16deg); }
+  .open .chest-glow, .open .chest-spark { opacity: 1; }
+  .chest-hint { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+  .reel-card { background: var(--inset); border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0; padding: 12px 16px; margin-top: 12px; text-align: left; opacity: 0; transform: translateY(8px); animation: reelIn 0.45s ease forwards; }
+  .reel-card small { display: block; color: var(--primary); font-size: 0.82rem; margin-bottom: 4px; }
+  .reel-card p { margin: 0; color: var(--ink); }
+  .game-bar { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  @media (min-width: 600px) { .game-grid { grid-template-columns: repeat(4, 1fr); } }
+  .mcard { position: relative; aspect-ratio: 3 / 4; border: none; background: none; padding: 0; cursor: pointer; perspective: 700px; font: inherit; }
+  .mcard:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 10px; }
+  .mface { position: absolute; inset: 0; border-radius: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.4s ease; }
+  .mback { background: radial-gradient(circle at 50% 45%, var(--inset) 0%, var(--card) 70%); }
+  .ember-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px 4px rgba(194,87,30,0.35); }
+  .mfront { background: var(--inset); color: var(--ink); font-size: 0.88rem; line-height: 1.25; transform: rotateY(180deg); }
+  .mfront small { color: var(--primary); font-size: 0.72rem; margin-bottom: 6px; }
+  .mcard.flipped .mback { transform: rotateY(180deg); }
+  .mcard.flipped .mfront { transform: rotateY(360deg); }
+  .mcard.matched .mfront { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+  .tb-wrap { display: flex; gap: 12px; justify-content: center; align-items: flex-start; }
+  #tbBoard { background: var(--inset); border: 1px solid var(--border); border-radius: 8px; touch-action: none; display: block; }
+  .tb-side { display: flex; flex-direction: column; gap: 10px; width: 80px; }
+  .tb-side small { color: var(--muted); }
+  .tb-side .secondary { padding: 8px 0; }
+  #tbNext { background: var(--inset); border: 1px solid var(--border); border-radius: 8px; display: block; }
+  .tb-controls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px auto 0; max-width: 420px; }
+  .tb-controls button { background: var(--card); border: 1px solid var(--border); color: var(--ink); font-size: 1.3rem; padding: 14px 0; border-radius: 10px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .tb-controls button:active { border-color: var(--primary); background: var(--inset); }
+  .match-show { position: fixed; inset: 0; background: rgba(10,22,40,0.55); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 200; }
+  .match-show[hidden] { display: none; }
+  .disc-inner { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 22px; max-width: 480px; max-height: calc(100vh - 48px); overflow-y: auto; box-shadow: 0 12px 40px rgba(10,22,40,0.25); }
+  .disc-inner:focus { outline: none; }
+  .disc-inner h3 { color: var(--primary); font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin-bottom: 12px; }
+  .disc-crisis { display: flex; flex-direction: column; gap: 2px; background: var(--inset); border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; }
+  .disc-crisis a { color: var(--text); text-decoration: none; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .disc-crisis a:last-child { border-bottom: none; }
+  .disc-crisis strong { color: var(--primary); margin-right: 6px; }
+  .disc-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+  .disc-btn svg { width: 17px; height: 17px; flex: none; }
+  .crisis-card { border-left: 4px solid #C8102E; }
+  .err-banner { position: fixed; left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 300; max-width: 560px; margin: 0 auto; background: var(--card); border: 1px solid var(--danger); border-radius: 10px; box-shadow: 0 8px 28px rgba(10,22,40,0.2); padding: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .err-banner span { flex: 1 1 100%; color: var(--ink); font-weight: 600; }
+  .crisis-card h3 { font-size: 1rem; }
+  .match-inner { background: var(--card); border: 1px solid var(--primary); border-radius: 14px; padding: 24px 22px; max-width: 420px; text-align: center; animation: reelIn 0.35s ease forwards; opacity: 0; transform: translateY(8px); }
+  .match-inner small { color: var(--primary); font-size: 0.85rem; }
+  .match-inner #msText { font-size: 1.15rem; color: var(--ink); margin: 10px 0 14px; line-height: 1.45; }
+  .match-inner .secondary { visibility: hidden; }
+  .match-inner .secondary.ready { visibility: visible; }
+  @keyframes reelIn { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .chest-lid, .chest-glow, .chest-spark { transition: none; }
+    .reel-card { animation: none; opacity: 1; transform: none; }
+    .mface { transition: none; }
+    .match-inner { animation: none; opacity: 1; transform: none; }
+  }
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 600px) {
+    nav { justify-content: flex-start; }
+    h1 { font-size: 1.6rem; }
+  }
+
+  /* Parts that are turned off while data collection is off */
+  .is-off { background: var(--inset) !important; box-shadow: none !important; cursor: not-allowed; }
+  .is-off :disabled, .is-off .scale label, button.is-off .tile-ico, :disabled.off-field { opacity: 0.5; cursor: not-allowed; }
+  .off-note { display: block; color: var(--muted); font-size: 0.95rem; font-weight: 600; margin: 6px 0 12px; }
+
+  /* ===== Yale academic design layer ===== */
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 2.15rem; line-height: 1.15; color: var(--primary); letter-spacing: -0.01em; margin-bottom: 10px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; color: var(--ink); margin: 32px 0 6px; }
+  h3 { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+  .card h3:first-child, .card > h3 { margin-top: 0; }
+  p { color: var(--text); }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 22px; }
+  details.card > summary { color: var(--ink); font-weight: 600; }
+  details.card > summary::after { color: var(--primary); }
+  a { color: var(--intensity); }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; align-items: center; gap: 16px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 100; }
+  .brand { display: flex; align-items: center; gap: 11px; background: none; border: none; padding: 0; cursor: pointer; text-align: left; color: var(--ink); font: inherit; }
+  .mark { width: 36px; height: 36px; flex: none; }
+  .brand-name { display: block; font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; color: var(--primary); }
+  .brand-sub { display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .topnav { display: flex; gap: 2px; margin-left: auto; }
+  .topnav button { background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 12px 12px 10px; color: var(--muted); font: inherit; font-size: 0.95rem; cursor: pointer; }
+  .topnav button:hover { color: var(--ink); }
+  .topnav button.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .support-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--primary); border-radius: 999px; padding: 7px 14px 7px 11px; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; flex: none; }
+  .support-pill svg { width: 17px; height: 17px; color: #C8102E; fill: currentColor; }
+  .support-pill.active svg { color: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .support-pill:not(.active) svg { color: #F2636B; } }
+  :root[data-theme="dark"] .support-pill:not(.active) svg { color: #F2636B; }
+  .support-pill:hover { border-color: var(--primary); }
+  .support-pill.active { background: var(--btn); border-color: var(--btn); color: #fff; }
+  .tabbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 1px solid var(--border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar button { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font: inherit; font-size: 0.7rem; padding: 6px 0 2px; cursor: pointer; }
+  .tabbar svg { width: 23px; height: 23px; }
+  .tabbar button.active { color: var(--primary); font-weight: 600; }
+  @media (max-width: 760px) {
+    .topnav { display: none; }
+    .support-pill { margin-left: auto; }
+    .tabbar { display: grid; }
+    main { padding-bottom: 120px; }
+    footer { padding-bottom: 96px; }
+    h1 { font-size: 1.85rem; }
+    .sub-extra { display: none; }
+    .brand-sub { white-space: nowrap; font-size: 0.62rem; letter-spacing: 0.05em; }
+  }
+  @media (max-width: 430px) { .brand-sub { display: none; } }
+  @media (max-width: 360px) { .support-pill { font-size: 0.82rem; padding: 6px 10px 6px 8px; } header { gap: 8px; padding: 10px 12px; } .brand-name { font-size: 1.2rem; } .mark { width: 32px; height: 32px; } }
+  button.primary { background: var(--btn); color: #fff; border-radius: 8px; font-weight: 600; }
+  button.primary:hover { background: var(--btn-hover); filter: none; }
+  button.secondary { background: var(--surface); border: 1px solid var(--border); color: var(--ink); font: inherit; font-size: 0.95rem; }
+  button.secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .scale label { background: var(--surface); }
+  .scale label:has(input:checked) { background: var(--btn); border-color: var(--btn); color: #fff; }
+  .timer { color: var(--primary); font-weight: 300; }
+  .script { background: var(--inset); border-left: 3px solid var(--primary); color: var(--text); }
+  .tile { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 16px; }
+  .tile:hover { border-color: var(--primary); }
+  .tile-ico { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--inset); color: var(--primary); display: grid; place-items: center; }
+  .tile-ico svg { width: 22px; height: 22px; }
+  .tile h3 { color: var(--ink); }
+  .hazard-card { box-shadow: var(--shadow); }
+  .hazard-card h3 { color: var(--ink); }
+  .hazard-card:hover { border-color: var(--primary); }
+  .reel-card small, .match-inner small, .mfront small { color: var(--primary); font-weight: 600; }
+  .reel-card { border-left-color: var(--primary); }
+  .refs li { color: var(--text); }
+  .refs a, .eap-mail, .support-line a { color: var(--intensity); }
+  .code-chip { color: var(--primary); }
+  footer { color: var(--muted); border-top: 1px solid var(--border); background: var(--surface); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <button class="brand" onclick="showSection('home')" aria-label="Phoenix home">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" style="fill:var(--btn)"/><path d="M16.2 5.5c1 3.6-1.9 5.3-1.9 8.3 0 1.8 1.4 3 3 3s2.9-1.3 2.9-3.1c2 1.9 3 4.3 3 6.7a7.2 7.2 0 0 1-14.4 0c0-3.6 2.7-5.6 4.1-8.3 1.1-2.1 2.3-4.2 3.3-6.6Z" fill="#fff"/><path d="M16 18.4c.5 1.4-.7 2.2-.7 3.3a1.9 1.9 0 0 0 3.8 0c0-1-.5-1.9-1.2-2.6-.2 1-.9 1.4-1.9-.7Z" style="fill:var(--accent)"/></svg>
+    <span class="brand-text"><span class="brand-name">Phoenix</span><span class="brand-sub">Connecticut Burn Center<span class="sub-extra"> · Anesthesia</span></span></span>
+  </button>
+  <nav class="topnav" aria-label="Main">
+    <button data-section="home" class="active">Home</button>
+    <button data-section="impact">Impact Round</button>
+    <button data-section="measure">Measure</button>
+    <button data-section="solo">On your own</button>
+    <button data-section="learn">Learn</button>
+  </nav>
+  <button class="support-pill" onclick="showSection('resources')" aria-label="Talk to someone: confidential counseling and support for you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg><span>Talk to someone</span></button>
+</header>
+<nav class="tabbar" aria-label="Main">
+  <button data-section="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></button>
+  <button data-section="impact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16.5 4.3a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Round</span></button>
+  <button data-section="measure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8"/><path d="M11 20V5"/><path d="M17 20v-5"/><path d="M3 20.5h18"/></svg><span>Measure</span></button>
+  <button data-section="solo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v3"/><path d="m5.6 7.6 2.1 2.1"/><path d="m18.4 7.6-2.1 2.1"/><path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M6 20.5h12"/></svg><span>On your own</span></button>
+  <button data-section="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/><path d="M8 7.5h8"/></svg><span>Learn</span></button>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="section">
+    <h1>Occupational wellbeing for the burn anesthesia team</h1>
+    <p class="muted">For attendings, CRNAs, SRNAs, residents, and medical students at the Connecticut Burn Center.</p>
+    <div class="card">
+      <h3>Core idea</h3>
+      <p>When we take time to express the impact of our exposures <strong>at work</strong>, that impact is less likely to follow us home. It does not take long.</p>
+      <p style="margin-bottom:0;">Leaders go first. Residents and staff follow. Five minutes is enough.</p>
+    </div>
+    <button class="primary cta" onclick="showSection('impact')">After a hard case: start an Impact Round</button>
+
+    <h2>Together</h2>
+    <p class="muted">What the team does right after a hard case.</p>
+    <div class="tile-grid">
+      <button class="tile" onclick="showSection('impact')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16.5 4.3a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></span><span class="tile-body"><h3>Impact Round</h3><p>A five minute debrief after handoff. The leader goes first and everyone names what stuck.</p></span></button>
+      <button class="tile" onclick="showSection('measure')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8"/><path d="M11 20V5"/><path d="M17 20v-5"/><path d="M3 20.5h18"/></svg></span><span class="tile-body"><h3>Measure</h3><p>Brief anonymous check ins at baseline and follow up that show whether Phoenix is helping.</p></span></button>
+    </div>
+
+    <h2>On your own</h2>
+    <p class="muted">For a break or later at home, at your own pace.</p>
+    <div class="tile-grid">
+      <button class="tile" onclick="showSection('reset')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span><span class="tile-body"><h3>Reset</h3><p>A brief reminder and a visual block game that helps keep a hard moment from replaying.</p></span></button>
+      <button class="tile" onclick="showSection('rewards')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></svg></span><span class="tile-body"><h3>Highlight reel</h3><p>Open the treasure chest or play Match the moments to reconnect with what you do well.</p></span></button>
+    </div>
+
+    <h2>Learn</h2>
+    <div class="tile-grid">
+      <button class="tile" onclick="showSection('hazards')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.6 2.9 17.5A2 2 0 0 0 4.6 20.5h14.8a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.5"/><path d="M12 17.2v.1"/></svg></span><span class="tile-body"><h3>Hazards</h3><p>The main occupational exposures in burn care and how to mitigate each.</p></span></button>
+      <button class="tile" onclick="showSection('references')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/><path d="M8 7.5h8"/></svg></span><span class="tile-body"><h3>References</h3><p>The evidence behind each part of Phoenix.</p></span></button>
+    </div>
+
+    <div style="text-align:center; margin-top:28px;"><button class="secondary disc-btn" onclick="openDisclaimer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg>Disclaimer: not a substitute for professional care</button></div>
+    <p class="support-line" style="margin-top:14px;">Need someone to talk to? <a href="#" onclick="showSection('resources'); return false;">Confidential counseling and support</a> are one tap away, from the "Talk to someone" button on every screen.</p>
+  </section>
+
+  <!-- ON YOUR OWN -->
+  <section id="solo" class="section" style="display:none;">
+    <h1>On your own</h1>
+    <p class="muted">Tools to use on a break or at home, at your own pace. Nothing you do here is shared.</p>
+    <div class="tile-grid">
+      <button class="tile" onclick="showSection('reset')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span><span class="tile-body"><h3>Reset</h3><p>Bring the hardest moment to mind briefly, then play a visual block game for 10 or 20 minutes.</p></span></button>
+      <button class="tile" onclick="showSection('rewards')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></svg></span><span class="tile-body"><h3>Highlight reel</h3><p>The treasure chest and Match the moments: reminders of what you handle well every day.</p></span></button>
+      <button class="tile" id="shareTile" onclick="goShare()"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span><span class="tile-body"><h3>Share a moment</h3><p>Pass on thanks or a colleague's good work, anonymously, for the team deck.</p></span></button>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn" class="section" style="display:none;">
+    <h1>Learn</h1>
+    <p class="muted">Background reading for the whole team and for reviewers.</p>
+    <div class="tile-grid">
+      <button class="tile" onclick="showSection('hazards')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.6 2.9 17.5A2 2 0 0 0 4.6 20.5h14.8a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.5"/><path d="M12 17.2v.1"/></svg></span><span class="tile-body"><h3>Hazards</h3><p>Suffering and loss, errors, threatening families, moral injury, isolation, and identity-based hazards.</p></span></button>
+      <button class="tile" onclick="showSection('references')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/><path d="M8 7.5h8"/></svg></span><span class="tile-body"><h3>References</h3><p>The sources behind each part of Phoenix, in AMA style.</p></span></button>
+      <button class="tile" onclick="showSection('about')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg></span><span class="tile-body"><h3>About and contact</h3><p>Who developed Phoenix, and how to report a problem or send a suggestion.</p></span></button>
+    </div>
+  </section>
+
+  <!-- IMPACT ROUND -->
+  <section id="impact" class="section" style="display:none;">
+    <h1>Impact Round</h1>
+    <p class="muted">Five minutes after a difficult case, dressing change, or family meeting. The leader goes first.</p>
+
+    <div class="card">
+      <div id="timer" class="timer">5:00</div>
+      <div id="startArea" style="text-align:center;">
+        <button class="primary cta" id="startBtn" onclick="startRound()">Start Round</button>
+        <p class="muted" id="startHint" style="margin:10px 0 0;">Takes five minutes. Phoenix guides you through each step.</p>
+      </div>
+      <div style="text-align:right;">
+        <button class="secondary" id="resetBtn" onclick="resetRound()" style="display:none; padding:6px 12px; font-size:0.85rem;">Cancel round</button>
+      </div>
+
+      <div id="step0" class="step">
+        <h3>Before you begin</h3>
+        <p>Gather the anesthesia team who were in the room, trainees and students included. A quiet spot away from the patient and family after handoff is fine. No slides needed.</p>
+        <p>Goal: name what stuck. Not fix the case. Not solve systems problems.</p>
+        <div class="item"><p>How are you feeling right now?</p>
+          <div id="feelBeforeScale"></div>
+        </div>
+        <p class="muted" style="margin-top:10px;">Optional. Anyone in the round can open Phoenix on their own phone and answer here too.</p>
+        <button class="primary cta" style="margin-top:16px;" onclick="beginRound()">Everyone's here: begin the five minutes</button>
+      </div>
+
+      <div id="step1" class="step">
+        <h3>Leader opens (20 sec)</h3>
+        <div class="script">
+          "Before we close, one quick impact round. These cases stay with people. I'll go first so it's clear this is normal.<br><br>
+          That last [case / dressing change / family meeting] stayed with me because [one concrete thing]. I keep replaying [specific moment]. That's what stuck."
+        </div>
+        <p class="muted">Replace the brackets with something real from today.</p>
+      </div>
+
+      <div id="step2" class="step">
+        <h3>Round the group (≈3 min)</h3>
+        <div class="script">
+          "Same question for everyone else: one thing that stuck from today or this case. No need to explain it or solve anything. Just name it."
+        </div>
+        <p>Possible answers you might hear:</p>
+        <ul style="margin-left:20px; color:var(--text);">
+          <li>"The patient's face when we took the dressing down."</li>
+          <li>"How long the family sat there after we told them the graft didn't take."</li>
+          <li>"Feeling like we did everything right and it still went badly."</li>
+          <li>"Wondering if I should have pushed harder for more time."</li>
+        </ul>
+        <p>If someone says "nothing," move on. If someone goes long: "Got it, thanks. Next."</p>
+      </div>
+
+      <div id="step3" class="step">
+        <h3>Close (30–45 sec)</h3>
+        <div class="script">
+          "Thanks. Saying it here means it's less likely to follow you home. If anything from this case is still sitting with you later, find one of us or use the EAP contacts. Otherwise we're done."
+        </div>
+      </div>
+
+      <div id="step4" class="step">
+        <h3>Done</h3>
+        <p>That's the entire exercise. Five minutes. No action items required.</p>
+        <p>If the case was especially hard, add: "Anyone who wants a longer check in can grab me after."</p>
+
+        <div class="item"><p>How are you feeling now?</p>
+          <div id="feelAfterScale"></div>
+        </div>
+        <button class="secondary" id="feelSave" style="margin-top:12px;" onclick="saveFeeling()">Save my ratings</button>
+        <div id="feelMsg" class="msg"></div>
+
+    <details class="card" open style="margin-top:20px;">
+          <summary>Why this works</summary>
+          <p>Burn care exposes our team to suffering, error, and loss every week. When those exposures go unspoken, they tend to resurface later as poor sleep, irritability, replaying the case, and burnout, often at home. Five minutes at work, with the people who were in the room, is the simplest and cheapest point to intervene.</p>
+          <p><strong>Naming it helps.</strong> Putting a feeling into words measurably calms the brain's alarm response to it.</p>
+          <p><strong>Peers are the support clinicians want most.</strong> Asked what would help after an adverse event, clinicians ranked a respected colleague to talk with above every other option.</p>
+          <p><strong>Leaders going first makes it safe.</strong> When the most senior person names what stuck, it shows everyone that speaking up carries no penalty, the foundation of psychological safety on any team.</p>
+          <p><strong>Done at work, it stays at work.</strong> Processing a case on the job, while it is fresh, makes it less likely to follow you home.</p>
+          <p class="muted" style="margin-bottom:0;">What it is not: therapy, a review of what went wrong, or a retelling of the details. No one has to speak, and passing is always fine. <a href="#" onclick="showSection('references'); return false;" style="color:var(--primary);">See the evidence</a></p>
+        </details>
+
+        <div class="script" id="logCard" style="margin-top:18px;">
+          <strong>Leader: log this round</strong><br>
+          <span class="muted">Counts only. Nothing said in the round is recorded.</span>
+          <div class="field-row" style="margin-top:12px;">
+            <label class="field"><span>People present</span><input type="number" id="logSize" min="1" max="40" inputmode="numeric"></label>
+            <label class="field"><span>Site</span><select id="logSite"></select></label>
+          </div>
+          <label class="field"><span>What prompted the round</span>
+            <select id="logTrigger">
+              <option value="">Choose one</option>
+              <option>Difficult case</option>
+              <option>Dressing change</option>
+              <option>Family meeting</option>
+              <option>Error or near miss</option>
+              <option>Hostile patient or family</option>
+              <option>End of teaching</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <div class="field"><span>Did a leader go first?</span>
+            <div class="scale" role="radiogroup" aria-label="Did a leader go first">
+              <label><input type="radio" name="logLeader" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="logLeader" value="no"><span>No</span></label>
+            </div>
+          </div>
+          <button class="secondary" onclick="logRound()">Log this round</button>
+          <div id="logMsg" class="msg"></div>
+        </div>
+
+        <button class="primary" onclick="showSection('reset')" style="margin-top:16px;">On your break: Reset</button>
+        <button class="secondary" onclick="resetRound()" style="margin-top:16px; margin-left:8px;">Run another round</button>
+      </div>
+    </div>
+
+    <details class="card">
+      <summary>Timing after a burn case</summary>
+      <ol style="margin-left:20px; color:var(--text);">
+        <li style="margin-bottom:10px;"><strong>At sign out</strong>, before the patient leaves the room, the attending or CRNA plants one sentence: "This was a hard one; let's take five minutes after handoff."</li>
+        <li style="margin-bottom:10px;"><strong>During emergence and transport</strong>, attention stays on the patient. Airway, warmth, and hemodynamics come first; the conversation waits.</li>
+        <li><strong>Right after handoff</strong> in the ICU or PACU, before anyone leaves for the next case, run the round below.</li>
+      </ol>
+      <p style="margin-top:14px;"><strong>Who joins:</strong> everyone from the anesthesia team who was in the room, including attendings, CRNAs, SRNAs, residents, and medical students. Invite students by name; this may be their first major burn, and hearing a leader name what stuck gives them permission to do the same.</p>
+      <p style="margin-bottom:0;"><strong>Who goes first:</strong> the most senior person present.</p>
+    </details>
+  </section>
+
+  <!-- RESET -->
+  <section id="reset" class="section" style="display:none;">
+    <button class="back" onclick="showSection('solo')">‹ On your own</button>
+    <h1>Reset</h1>
+    <p class="muted">A short visual game for your break after a hard case.</p>
+    <div id="rs0" class="card">
+      <h3>Why a game</h3>
+      <p>Hard moments from work are often stored as vivid pictures, which is why they can replay later. A visual puzzle played soon afterward competes for the same mental space, so the picture is stored less sharply.</p>
+      <p>In a randomized trial, ICU staff briefly pictured one unwanted memory from work, then played a falling block game. A trained person guided the first session. They had fewer unwanted memories over the following weeks than staff who were still waiting to start. Two later trials with healthcare workers also found fewer unwanted memories.</p>
+      <p class="muted">Optional and private. Nothing about the case is recorded.</p>
+      <div class="field"><span>How long is your break?</span>
+        <div class="scale" role="radiogroup" aria-label="Session length">
+          <label><input type="radio" name="rsLen" value="10"><span>10 min</span></label>
+          <label><input type="radio" name="rsLen" value="20" checked><span>20 min</span></label>
+        </div>
+      </div>
+      <button class="primary" onclick="resetCue()">Begin</button>
+    </div>
+    <div id="rs1" class="card" style="display:none;">
+      <h3>Bring it to mind, briefly</h3>
+      <p>Picture the moment from the case that bothered you most. Just hold it for a few seconds. You do not need to think it through or describe it.</p>
+      <div class="timer" id="rsCueTimer">10</div>
+      <p class="muted" style="text-align:center;">The game starts on its own.</p>
+    </div>
+    <div id="rs2" style="display:none;">
+      <div class="game-bar"><span id="rsClock">20:00 left</span><span id="rsLines">Lines 0</span></div>
+      <p class="muted" style="margin:6px 0 10px;">Before you place each block, picture how it will turn and where it will fit.</p>
+      <div class="tb-wrap">
+        <canvas id="tbBoard" aria-label="Game board"></canvas>
+        <div class="tb-side">
+          <small>Next</small>
+          <canvas id="tbNext"></canvas>
+          <button class="secondary" id="tbPause" onclick="togglePause()">Pause</button>
+          <button class="secondary" onclick="finishReset()">End</button>
+        </div>
+      </div>
+      <div class="tb-controls">
+        <button data-act="left" aria-label="Move left">◀</button>
+        <button data-act="rotate" aria-label="Rotate">↻</button>
+        <button data-act="right" aria-label="Move right">▶</button>
+        <button data-act="down" aria-label="Move down">▼</button>
+        <button data-act="drop" aria-label="Drop" style="font-size:0.95rem;">Drop</button>
+      </div>
+    </div>
+    <div id="rs3" class="card" style="display:none;">
+      <h3>Well done</h3>
+      <p id="rsDoneText"></p>
+      <p>If the moment keeps coming back over the next few days, that is common and worth talking about. Support is always available under Talk to someone.</p>
+      <button class="primary" onclick="showSection('resources')">Talk to someone</button>
+      <button class="secondary" style="margin-left:8px;" onclick="resetIntro()">Back to start</button>
+    </div>
+  </section>
+
+  <!-- HAZARDS -->
+  <section id="hazards" class="section" style="display:none;">
+    <button class="back" onclick="showSection('learn')">‹ Learn</button>
+    <h1>Occupational hazards</h1>
+    <p class="muted">The main exposures in burn care. Naming them reduces their power.</p>
+    <div class="hazard-grid">
+      <div class="hazard-card" onclick="showHazard('suffering')">
+        <h3>Suffering and loss</h3>
+        <p class="muted">Catastrophic injury, pain, death, distressed families. Intrusive thoughts and spillover into home life.</p>
+      </div>
+      <div class="hazard-card" onclick="showHazard('errors')">
+        <h3>Errors and near misses</h3>
+        <p class="muted">Guilt, shame, defensive practice, isolation. Highest risk exposures because they feel personal.</p>
+      </div>
+      <div class="hazard-card" onclick="showHazard('violence')">
+        <h3>Threatening patients and families</h3>
+        <p class="muted">Fear, hypervigilance, sleep disruption. Often rooted in their own grief and loss of control.</p>
+      </div>
+      <div class="hazard-card" onclick="showHazard('moral')">
+        <h3>Moral injury</h3>
+        <p class="muted">Doing everything right and still watching a bad outcome. Resource limits. Systems that feel transactional.</p>
+      </div>
+      <div class="hazard-card" onclick="showHazard('isolation')">
+        <h3>Isolation</h3>
+        <p class="muted">Siloed unit, hybrid schedules, screen time. Loss of informal contact that used to process the work.</p>
+      </div>
+      <div class="hazard-card" onclick="showHazard('identity')">
+        <h3>Identity-based hazards</h3>
+        <p class="muted">Differential treatment around gender, race, parenthood, disability. Threatens belonging and values aligned practice.</p>
+      </div>
+    </div>
+    <div id="hazard-detail" class="card" style="margin-top:20px; display:none;"></div>
+  </section>
+
+  <!-- REWARDS -->
+  <section id="rewards" class="section" style="display:none;">
+    <button class="back" onclick="showSection('solo')">‹ On your own</button>
+    <h1>Highlight reel</h1>
+    <p class="muted">Deliberately reconnecting with what is meaningful mitigates the hazards.</p>
+    <div class="card">
+      <h3>Treasure chest</h3>
+      <p>After a hard exposure, open the chest. Inside are moments like the ones you have already lived: situations you handled well, feedback you received, skills you carry, and acts of integrity. Let them reset your perspective.</p>
+      <div class="chest-wrap">
+        <button class="chest-btn" id="chestBtn" onclick="openChest()" aria-label="Open the treasure chest">
+          <svg viewBox="0 0 240 190" aria-hidden="true">
+            <defs>
+              <radialGradient id="chestGlow" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#F4C77A" stop-opacity="0.95"/>
+                <stop offset="60%" stop-color="#C2A055" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#C2A055" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse class="chest-glow" cx="120" cy="88" rx="110" ry="62" fill="url(#chestGlow)"/>
+            <g class="chest-spark" fill="#F4C77A">
+              <circle cx="78" cy="52" r="2.5"/><circle cx="160" cy="40" r="2"/><circle cx="120" cy="30" r="3"/>
+              <circle cx="96" cy="70" r="1.8"/><circle cx="146" cy="66" r="2.2"/>
+            </g>
+            <rect x="40" y="96" width="160" height="72" rx="8" fill="#14365F" stroke="#0A1F3A" stroke-width="3"/>
+            <rect x="40" y="96" width="160" height="10" fill="#1C4778"/>
+            <rect x="58" y="96" width="12" height="72" fill="#C2A055"/>
+            <rect x="170" y="96" width="12" height="72" fill="#C2A055"/>
+            <rect x="108" y="98" width="24" height="30" rx="4" fill="#E3C27A" stroke="#0A1F3A" stroke-width="2"/>
+            <circle cx="120" cy="110" r="3.2" fill="#0A1F3A"/>
+            <rect x="118.6" y="110" width="2.8" height="9" fill="#0A1F3A"/>
+            <g class="chest-lid">
+              <path d="M40 98 L40 72 Q40 40 120 40 Q200 40 200 72 L200 98 Z" fill="#1A4274" stroke="#0A1F3A" stroke-width="3"/>
+              <path d="M58 98 L58 56 Q58 50 64 48 L70 47 L70 98 Z" fill="#C2A055"/>
+              <path d="M170 98 L170 47 L176 48 Q182 50 182 56 L182 98 Z" fill="#C2A055"/>
+              <rect x="38" y="90" width="164" height="10" rx="3" fill="#C2A055" stroke="#0A1F3A" stroke-width="2"/>
+            </g>
+          </svg>
+        </button>
+        <div class="chest-hint" id="chestHint">Tap the chest to open it</div>
+      </div>
+      <div id="reelItems" aria-live="polite"></div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="secondary" id="chestAgain" style="display:none;" onclick="reopenChest()">Open again</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Match the moments</h3>
+      <p>Turn over two cards at a time and find the pairs. Each match reveals something you do that is easy to take for granted.</p>
+      <div class="game-bar"><span id="gameMoves">Moves 0</span><span id="gamePairs">Pairs 0 of 6</span></div>
+      <div id="gameGrid" class="game-grid"></div>
+      <div id="gameFound" aria-live="polite"></div>
+      <div style="text-align:center; margin-top:16px;"><button class="secondary" onclick="newGame()">New game</button></div>
+    </div>
+    <div class="match-show" id="matchShow" hidden>
+      <div class="match-inner" role="dialog" aria-modal="true" aria-labelledby="msText">
+        <small id="msLabel"></small>
+        <p id="msText"></p>
+        <p class="muted">Has this been true for you? Take a breath with it.</p>
+        <button class="secondary" id="msContinue" onclick="closeMatch()">Continue</button>
+      </div>
+    </div>
+    <div class="card" id="shareCard">
+      <h3>Share a moment for the deck</h3>
+      <p>Saw a colleague do something worth remembering, or received thanks you want to pass on? Share it anonymously. Approved moments are added to the chest and the game for the whole team.</p>
+      <label class="field"><span>Kind of moment</span>
+        <select id="moCat">
+          <option value="">Choose one</option>
+          <option value="handled">A situation handled well</option>
+          <option value="feedback">Feedback or thanks</option>
+          <option value="skill">A skill worth noticing</option>
+          <option value="integrity">An act of integrity</option>
+        </select>
+      </label>
+      <label class="field"><span>The moment, in a sentence or two</span>
+        <textarea id="moText" maxlength="280" placeholder="Describe what happened, without names."></textarea>
+      </label>
+      <p class="muted" style="font-size:0.85rem;">Please leave out names and any patient details that could identify someone.</p>
+      <button class="primary" onclick="submitMoment()">Share anonymously</button>
+      <div id="moMsg" class="msg"></div>
+    </div>
+    <div class="card">
+      <h3>What helps most at work?</h3>
+      <p>Protect more of these:</p>
+      <ul style="margin-left:20px; color:var(--text);">
+        <li>Teaching residents and SRNAs</li>
+        <li>Continuity with a patient from OR through recovery (farm to table)</li>
+        <li>Technical problem solving that goes well</li>
+        <li>Family conversations that land</li>
+        <li>Teamwork that feels smooth</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources" class="section" style="display:none;">
+    <h1>Talk to someone</h1>
+    <p class="muted">Confidential counseling and support for you personally. Wanting more support is reason enough; you do not need a crisis to use these.</p>
+    <div class="card crisis-card">
+      <h3>If you are in crisis or thinking of harming yourself or others</h3>
+      <p style="margin-bottom:0;">Call or text <a href="tel:988"><strong>988</strong></a>, the Suicide and Crisis Lifeline, any time. In an emergency, call <a href="tel:911"><strong>911</strong></a>.</p>
+    </div>
+    <div class="card">
+      <h3>Optum Employee Assistance Program</h3>
+      <p>Up to six free, confidential counseling sessions per area of concern each year, with one hour sessions recommended. Available 24/7 at no cost to you.</p>
+      <div class="resource" data-track="eap">
+        <div>
+          <strong>Rebecca Colasanto, LCSW</strong><br>
+          <span class="muted">Dedicated consultant for YSM · 300 George St</span><br>
+          <a class="eap-mail" href="mailto:Rebecca_Colasanto@Optum.com?subject=Appointment%20request" target="_blank" rel="noopener">Rebecca_Colasanto@Optum.com</a>
+        </div>
+      </div>
+      <div class="resource" data-track="eap">
+        <div>
+          <strong>Amy Sceery, PhD</strong><br>
+          <span class="muted">205 Whitney Ave</span><br>
+          <a class="eap-mail" href="mailto:amy_sceery@optum.com?subject=Appointment%20request" target="_blank" rel="noopener">amy_sceery@optum.com</a>
+        </div>
+      </div>
+      <p style="margin-top:14px;"><strong>Available at no cost:</strong> short term therapy with an in network provider; 24/7 emotional support and help finding resources; guidance on legal and financial concerns; and support for stress, depression, anxiety, grief, parenting, eldercare, workplace conflict, and more.</p>
+      <p class="muted" style="margin-bottom:0; font-size:0.9rem;">Tap an email address to request an appointment. A subject line is filled in; you decide how much to share.</p>
+    </div>
+    <div class="card">
+      <div class="resource" data-track="peer">
+        <div>
+          <strong>Peer check in</strong><br>
+          <span class="muted">One teammate reaches out within 24 hours after a hard case</span>
+        </div>
+      </div>
+      <div class="resource" data-track="debrief">
+        <div>
+          <strong>Longer debrief</strong><br>
+          <span class="muted">If the five minute round is not enough, schedule a private conversation</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Pathways to bring concerns forward</h3>
+      <p>For concerns about sex-based or gender-based discrimination, harassment, or sexual misconduct, whether it happened to you or you witnessed it.</p>
+      <div class="resource" data-track="titleix">
+        <div>
+          <strong>SHARE Center</strong> <span class="muted">(Sexual Harassment and Assault Response &amp; Education)</span><br>
+          <span class="muted">Confidential, and can be anonymous. Counselors answer day or night; appointments weekdays 9 to 5 at Yale Health, 55 Lock St, lower level.</span><br>
+          <a class="eap-mail" href="tel:+12034322000">203.432.2000 (24/7)</a>
+        </div>
+      </div>
+      <p style="margin-top:16px; margin-bottom:4px;"><strong>YSM Title IX Coordinators</strong></p>
+      <p class="muted" style="font-size:0.9rem;">They can explain options and arrange supportive measures. Unlike SHARE, they may need to act on what you share in the interest of safety.</p>
+      <div class="resource" data-track="titleix">
+        <div>
+          <strong>Darin Latimore, MD</strong><br>
+          <span class="muted">Deputy Dean for Collaborative Excellence</span><br>
+          <a class="eap-mail" href="mailto:darin.latimore@yale.edu" target="_blank" rel="noopener">darin.latimore@yale.edu</a>
+        </div>
+      </div>
+      <div class="resource" data-track="titleix">
+        <div>
+          <strong>Lindsay Johnston, MD, MEd</strong><br>
+          <span class="muted">Professor of Pediatrics; Director of Fellowships, Pediatrics</span><br>
+          <span class="muted">Contact through the Yale Title IX Office below</span>
+        </div>
+      </div>
+      <div class="resource" data-track="titleix">
+        <div>
+          <strong>Megan C. King, PhD</strong><br>
+          <span class="muted">Professor of Cell Biology and of Molecular, Cellular and Developmental Biology</span><br>
+          <a class="eap-mail" href="mailto:megan.king@yale.edu" target="_blank" rel="noopener">megan.king@yale.edu</a>
+        </div>
+      </div>
+      <div class="resource" data-track="titleix">
+        <div>
+          <strong>Yale Title IX Office</strong><br>
+          <span class="muted">Weekdays 9 to 5</span><br>
+          <a class="eap-mail" href="tel:+12034326854">203.432.6854</a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Knowing when you need more</h3>
+      <ul style="margin-left:20px; color:var(--text);">
+        <li>Persistent anger, sadness, hopelessness, or loss of pleasure</li>
+        <li>Self medicating</li>
+        <li>People say "you're not yourself"</li>
+        <li>Work performance is slipping</li>
+        <li>Something bad happened and it won't settle</li>
+      </ul>
+      <p style="margin-top:12px;">Or you simply want more support. That is enough.</p>
+    </div>
+  </section>
+
+  <!-- MEASURE -->
+  <section id="measure" class="section" style="display:none;">
+    <h1>Measure</h1>
+    <p class="muted">Brief anonymous check ins that show whether Phoenix is helping the team. No names or codes are asked for. Nothing anyone says in an Impact Round is ever recorded.</p>
+    <div id="syncStatus" class="script"></div>
+
+    <details class="card" id="checkinCard">
+      <summary>Check in (about 3 minutes)</summary>
+      <p class="muted">Think about the past two weeks. Complete one at baseline and again at each follow up.</p>
+      <div class="field-row">
+        <label class="field"><span>Timepoint</span><select id="ciTime"></select></label>
+        <label class="field"><span>Site</span><select id="ciSite"></select></label>
+        <label class="field"><span>Role</span><select id="ciRole"></select></label>
+      </div>
+      <div id="ciItems"></div>
+      <button class="primary" style="margin-top:18px;" onclick="submitCheckin()">Submit check in</button>
+      <div id="ciMsg" class="msg"></div>
+    </details>
+
+    <div class="card">
+      <h3>Your history</h3>
+      <div id="history"></div>
+      <p class="muted" style="margin-top:12px; margin-bottom:0;">Stored only on this device. The index runs from 1 to 5; higher is better.</p>
+    </div>
+  </section>
+  <!-- ABOUT -->
+  <section id="about" class="section" style="display:none;">
+    <button class="back" onclick="showSection('learn')">‹ Learn</button>
+    <h1>About Phoenix</h1>
+    <p class="muted">An occupational wellbeing toolkit for the burn anesthesia team, developed for the Anesthesia Burn Elective.</p>
+    <div class="card">
+      <h3>Developer</h3>
+      <p style="margin-bottom:6px; line-height:1.6;"><strong>Michael S. Kutner, MD</strong><br>Assistant Professor of Anesthesiology<br>Yale University School of Medicine<br>Director of Burn Anesthesia, Connecticut Burn Center<br>Coordinator, Yale Anesthesiology Residency Burn Elective</p>
+      <a class="eap-mail" href="mailto:michael.kutner@yale.edu?subject=Phoenix" target="_blank" rel="noopener">michael.kutner@yale.edu</a>
+    </div>
+    <div class="card">
+      <h3>Found a problem or have a suggestion?</h3>
+      <p>Please email Dr. Kutner. The report button fills in which screen you were on and your type of device, so you only need to describe what happened. Please do not include patient information.</p>
+      <button class="primary" onclick="reportProblem()">Report a problem</button>
+      <a class="eap-mail" style="margin-left:14px;" href="mailto:michael.kutner@yale.edu?subject=Phoenix%20suggestion" target="_blank" rel="noopener">Send a suggestion</a>
+    </div>
+    <div class="card">
+      <h3>Acknowledgment</h3>
+      <p>The principles behind Phoenix are drawn from Dr. Andrea Asnes's Department of Surgery Grand Rounds, "The Occupational Hazards and Rewards of Medicine: Strategies to Maintain Professional Wellbeing," Yale School of Medicine, November 6, 2026.</p>
+      <button class="secondary" onclick="openDisclaimer()">Read the disclaimer</button>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section id="references" class="section" style="display:none;">
+    <button class="back" onclick="showSection('learn')">‹ Learn</button>
+    <h1>References</h1>
+    <p class="muted">Sources for the content and design of each part of Phoenix, in AMA style, for reviewers and anyone who wants to read further.</p>
+    <div class="card">
+      <h3>Conceptual framework</h3>
+      <p class="muted">Used throughout Phoenix: Home, Impact Round, Hazards, and the Highlight reel.</p>
+      <ol class="refs" start="1">
+        <li>Asnes A. The occupational hazards and rewards of medicine: strategies to maintain professional wellbeing. Presented at: Department of Surgery Grand Rounds; November 6, 2026; Yale School of Medicine; New Haven, CT.</li>
+        <li>Dean W, Talbot S, Dean A. Reframing clinician distress: moral injury not burnout. <i>Fed Pract</i>. 2019;36(9):400-402.</li>
+        <li>Scott SD, Hirschinger LE, Cox KR, et al. The natural history of recovery for the healthcare provider "second victim" after adverse patient events. <i>Qual Saf Health Care</i>. 2009;18(5):325-330. <a href="https://doi.org/10.1136/qshc.2009.032870" target="_blank" rel="noopener">doi:10.1136/qshc.2009.032870</a></li>
+        <li>Edmondson A. Psychological safety and learning behavior in work teams. <i>Adm Sci Q</i>. 1999;44(2):350-383. <a href="https://doi.org/10.2307/2666999" target="_blank" rel="noopener">doi:10.2307/2666999</a></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Reset: imagery competing task</h3>
+      <p class="muted">Basis for the brief reminder cue followed by a falling block game. Phoenix follows the published structure; it is not the licensed trial intervention.</p>
+      <ol class="refs" start="5">
+        <li>Holmes EA, James EL, Coode-Bate T, Deeprose C. Can playing the computer game "Tetris" reduce the build-up of flashbacks for trauma? A proposal from cognitive science. <i>PLoS One</i>. 2009;4(1):e4153. <a href="https://doi.org/10.1371/journal.pone.0004153" target="_blank" rel="noopener">doi:10.1371/journal.pone.0004153</a></li>
+        <li>Iyadurai L, Blackwell SE, Meiser-Stedman R, et al. Preventing intrusive memories after trauma via a brief intervention involving Tetris computer game play in the emergency department: a proof-of-concept randomized controlled trial. <i>Mol Psychiatry</i>. 2018;23(3):674-682. <a href="https://doi.org/10.1038/mp.2017.23" target="_blank" rel="noopener">doi:10.1038/mp.2017.23</a></li>
+        <li>Ramineni V, Millroth P, Iyadurai L, et al. Treating intrusive memories after trauma in healthcare workers: a Bayesian adaptive randomised trial developing an imagery-competing task intervention. <i>Mol Psychiatry</i>. 2023;28(7):2985-2994. <a href="https://doi.org/10.1038/s41380-023-02062-7" target="_blank" rel="noopener">doi:10.1038/s41380-023-02062-7</a></li>
+        <li>Iyadurai L, Highfield J, Kanstrup M, et al. Reducing intrusive memories after trauma via an imagery-competing task intervention in COVID-19 intensive care staff: a randomised controlled trial. <i>Transl Psychiatry</i>. 2023;13(1):290. <a href="https://doi.org/10.1038/s41398-023-02578-0" target="_blank" rel="noopener">doi:10.1038/s41398-023-02578-0</a></li>
+        <li>Kanstrup M, Singh L, Leehr EJ, et al. A guided single session intervention to reduce intrusive memories of work-related trauma: a randomised controlled trial with healthcare workers in the COVID-19 pandemic. <i>BMC Med</i>. 2024;22(1):403. <a href="https://doi.org/10.1186/s12916-024-03569-8" target="_blank" rel="noopener">doi:10.1186/s12916-024-03569-8</a></li>
+        <li>Beckenstrom AC, Bonsall MB, Markham A, et al. A digital imagery-competing task intervention for stopping intrusive memories in trauma-exposed health-care staff during the COVID-19 pandemic in the UK: a Bayesian adaptive randomised clinical trial. <i>Lancet Psychiatry</i>. 2026;13(3):233-247. <a href="https://doi.org/10.1016/S2215-0366(25)00397-9" target="_blank" rel="noopener">doi:10.1016/S2215-0366(25)00397-9</a></li>
+        <li>van den Hout MA, Engelhard IM. How does EMDR work? <i>J Exp Psychopathol</i>. 2012;3(5):724-738. <a href="https://doi.org/10.5127/jep.028212" target="_blank" rel="noopener">doi:10.5127/jep.028212</a></li>
+        <li>Lee CW, Cuijpers P. A meta-analysis of the contribution of eye movements in processing emotional memories. <i>J Behav Ther Exp Psychiatry</i>. 2013;44(2):231-239. <a href="https://doi.org/10.1016/j.jbtep.2012.11.001" target="_blank" rel="noopener">doi:10.1016/j.jbtep.2012.11.001</a></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Highlight reel: treasure chest and Match the moments</h3>
+      <p class="muted">Supports the use of concrete, specific moments rather than generic positive statements, and team sourced content.</p>
+      <ol class="refs" start="13">
+        <li>Wood JV, Perunovic WQE, Lee JW. Positive self-statements: power for some, peril for others. <i>Psychol Sci</i>. 2009;20(7):860-866. <a href="https://doi.org/10.1111/j.1467-9280.2009.02370.x" target="_blank" rel="noopener">doi:10.1111/j.1467-9280.2009.02370.x</a></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Measurement and data</h3>
+      <p class="muted">Phoenix check in and before and after ratings are original items and have not been validated. Data collection is turned off, and nothing is sent to anyone. REDCap is a research data system that a future study could use. The rating of how a person feels before each Impact Round is supported by evidence that naming feelings itself reduces distress.</p>
+      <ol class="refs" start="14">
+        <li>Lieberman MD, Eisenberger NI, Crockett MJ, Tom SM, Pfeifer JH, Way BM. Putting feelings into words: affect labeling disrupts amygdala activity in response to affective stimuli. <i>Psychol Sci</i>. 2007;18(5):421-428. <a href="https://doi.org/10.1111/j.1467-9280.2007.01916.x" target="_blank" rel="noopener">doi:10.1111/j.1467-9280.2007.01916.x</a></li>
+        <li>Harris PA, Taylor R, Thielke R, Payne J, Gonzalez N, Conde JG. Research electronic data capture (REDCap): a metadata-driven methodology and workflow process for providing translational research informatics support. <i>J Biomed Inform</i>. 2009;42(2):377-381. <a href="https://doi.org/10.1016/j.jbi.2008.08.010" target="_blank" rel="noopener">doi:10.1016/j.jbi.2008.08.010</a></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Validated instruments considered for future phases</h3>
+      <p class="muted">Not currently administered; licensing or permission would be obtained before use.</p>
+      <ol class="refs" start="16">
+        <li>Trockel M, Bohman B, Lesure E, et al. A brief instrument to assess both burnout and professional fulfillment in physicians: reliability and validity, including correlation with self-reported medical errors, in a sample of resident and practicing physicians. <i>Acad Psychiatry</i>. 2018;42(1):11-24. <a href="https://doi.org/10.1007/s40596-017-0849-3" target="_blank" rel="noopener">doi:10.1007/s40596-017-0849-3</a></li>
+        <li>Mantri S, Lawson JM, Wang Z, Koenig HG. Identifying moral injury in healthcare professionals: the Moral Injury Symptom Scale-HP. <i>J Relig Health</i>. 2020;59(5):2323-2340. <a href="https://doi.org/10.1007/s10943-020-01065-w" target="_blank" rel="noopener">doi:10.1007/s10943-020-01065-w</a></li>
+        <li>Hughes ME, Waite LJ, Hawkley LC, Cacioppo JT. A short scale for measuring loneliness in large surveys: results from two population-based studies. <i>Res Aging</i>. 2004;26(6):655-672. <a href="https://doi.org/10.1177/0164027504268574" target="_blank" rel="noopener">doi:10.1177/0164027504268574</a></li>
+        <li>Burlison JD, Scott SD, Browne EK, Thompson SG, Hoffman JM. The second victim experience and support tool: validation of an organizational resource for assessing second victim effects and the quality of support resources. <i>J Patient Saf</i>. 2017;13(2):93-102. <a href="https://doi.org/10.1097/PTS.0000000000000129" target="_blank" rel="noopener">doi:10.1097/PTS.0000000000000129</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Phoenix · Built for the Connecticut Burn Center anesthesia team<br>
+  Principles drawn from occupational mental health teaching by Dr. Andrea Asnes<br>
+  Developed by Michael S. Kutner, MD, Director of Burn Anesthesia, Connecticut Burn Center, and Coordinator, Yale Anesthesiology Residency Burn Elective<br>
+  <a href="#" onclick="showSection('about'); return false;">About</a> · <a href="#" onclick="showSection('references'); return false;">References</a> · <a href="#" onclick="openDisclaimer(); return false;">Disclaimer</a> · <a href="#" onclick="reportProblem(); return false;">Report a problem</a><br>
+  <a href="./">Back to the two doors</a>
+</footer>
+
+<div class="match-show" id="disclaimer" hidden onclick="if (event.target === this) closeDisclaimer()">
+  <div class="disc-inner" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="discTitle">
+    <h3 id="discTitle">Important</h3>
+    <p>Phoenix is an educational and team-support resource. It is not professional mental health care, counseling, therapy, or a substitute for clinical services. It does not diagnose, treat, or manage mental health conditions.</p>
+    <p>Always seek professional mental health support when needed. If you are in distress, having thoughts of harming yourself or others, or need more than peer conversation, contact a licensed clinician, your Employee Assistance Program, or emergency services. Confidential support is available through Yale resources and national crisis lines.</p>
+    <div class="disc-crisis">
+      <a href="tel:988"><strong>988</strong> Suicide and Crisis Lifeline, call or text, 24/7</a>
+      <a href="tel:911"><strong>911</strong> Emergency services</a>
+      <a href="#" onclick="closeDisclaimer(); showSection('resources'); return false;"><strong>EAP and Yale resources</strong> on the Talk to someone page</a>
+    </div>
+    <p class="muted" style="font-size:0.9rem;">This tool was developed independently for educational use within the Anesthesia Burn Elective. It has not been formally reviewed or endorsed by the Connecticut Burn Center or the Yale Department of Anesthesiology.</p>
+    <p class="muted" style="font-size:0.9rem;">Questions or concerns: Michael S. Kutner, MD, <a href="mailto:michael.kutner@yale.edu?subject=Phoenix" target="_blank" rel="noopener">michael.kutner@yale.edu</a></p>
+    <button class="primary" id="discClose" onclick="closeDisclaimer()" style="width:100%;">I understand</button>
+  </div>
+</div>
+
+<script>
+  // ===== Measurement configuration =====
+  // endpoint: web address of the receiver that stores anonymous records
+  // (for example a Google Apps Script web app or a REDCap relay).
+  //
+  // research: the one switch for collecting data. Keep it false until the IRB approves.
+  // While it is false, or while endpoint is blank, nothing is saved for a study or sent.
+  // Before turning it on, add the consent wording the IRB approved.
+  const CONFIG = {
+    research: false,
+    endpoint: '',
+    sites: ['Bridgeport', 'Milford', 'Park Avenue'],
+    roles: ['Attending', 'Resident or fellow', 'CRNA or SRNA', 'Nurse', 'Other'],
+    timepoints: ['Baseline', '3 months', '6 months', '12 months'],
+    // Licensed validated instruments go here once permission is in hand, e.g.
+    // { id: 'pfi', title: 'Professional Fulfillment Index', low: 'Not at all', high: 'Completely',
+    //   points: 5, items: [ { id: 'pfi1', text: '...' } ] }
+    instruments: []
+  };
+
+  // Phoenix brief check in: original items mapped to the Asnes hazard and reward domains.
+  // rev: true means agreement is unfavorable and is reversed when scored.
+  const CHECKIN = [
+    { id: 'spill',   domain: 'suffering', rev: true,  text: 'Difficult moments from work have followed me home.' },
+    { id: 'sleep',   domain: 'suffering', rev: true,  text: 'Thoughts about cases have disrupted my sleep.' },
+    { id: 'errsafe', domain: 'errors',    rev: false, text: 'If I were involved in an error, I would feel safe telling a colleague early.' },
+    { id: 'hostile', domain: 'violence',  rev: false, text: 'After a hostile encounter with a patient or family, someone on the team checks in with me.' },
+    { id: 'moral',   domain: 'moral',     rev: true,  text: 'I have been troubled by things at work that went against my values.' },
+    { id: 'space',   domain: 'moral',     rev: false, text: 'I have a place at work to talk about cases that troubled me.' },
+    { id: 'isolate', domain: 'isolation', rev: true,  text: 'I have felt isolated from my colleagues.' },
+    { id: 'belong',  domain: 'identity',  rev: false, text: 'I feel I belong on this team as my whole self.' },
+    { id: 'meaning', domain: 'rewards',   rev: false, text: 'My work feels meaningful.' },
+    { id: 'fulfil',  domain: 'rewards',   rev: false, text: 'I have been able to do more of the work I find most fulfilling.' },
+    { id: 'burnout', domain: 'burnout',   rev: true,  text: 'Overall, I feel burned out by my work.' }
+  ];
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  const collecting = () => CONFIG.research === true && !!CONFIG.endpoint;
+  const QUEUE = 'phoenixStudyQueue';
+  // Erase the waiting list kept by earlier versions, so old entries can never be sent.
+  // While collection is off, erase any study list as well.
+  function clearOldRecords() {
+    try {
+      localStorage.removeItem('phoenixQueue');
+      if (!collecting()) localStorage.removeItem(QUEUE);
+    } catch (e) {}
+  }
+
+  // Study records, kept only while collection is on. Ratings, counts, and any moment a person chooses to share.
+  function track(type, data) {
+    if (!collecting()) return;
+    const q = store.get(QUEUE, []);
+    q.push(Object.assign({ app: 'phoenix', v: 2, type, date: today() }, data || {}));
+    store.set(QUEUE, q);
+    flush();
+  }
+  let flushing = false;
+  function flush() {
+    if (!collecting() || flushing) return;
+    const q = store.get(QUEUE, []);
+    if (!q.length) return;
+    flushing = true;
+    fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ records: q }) })
+      .then(res => { if (!res.ok) throw new Error('relay ' + res.status); const rest = store.get(QUEUE, []).slice(q.length); store.set(QUEUE, rest); })
+      .catch(() => {})
+      .finally(() => { flushing = false; renderSync(); });
+  }
+  window.addEventListener('online', flush);
+
+  function options(sel, list) {
+    document.getElementById(sel).innerHTML = '<option value="">Choose one</option>' + list.map(x => `<option>${x}</option>`).join('');
+  }
+  function scaleHTML(name, points, low, high) {
+    let h = `<div class="scale" role="radiogroup">`;
+    for (let i = 1; i <= points; i++) h += `<label><input type="radio" name="${name}" value="${i}"><span>${i}</span></label>`;
+    return h + `</div><div class="anchors"><span>${low}</span><span>${high}</span></div>`;
+  }
+  function itemHTML(it, points, low, high) {
+    return `<div class="item"><p>${it.text}</p>${scaleHTML(it.id, points, low, high)}</div>`;
+  }
+  function answer(id) {
+    const el = document.querySelector(`input[name="${id}"]:checked`);
+    return el ? Number(el.value) : null;
+  }
+  function setMsg(id, text, ok) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg ' + (ok ? 'ok' : 'err');
+  }
+  function clearRadios(ids) { ids.forEach(id => document.querySelectorAll(`input[name="${id}"]`).forEach(r => r.checked = false)); }
+
+  function renderSync() {
+    const pending = store.get(QUEUE, []).length;
+    document.getElementById('syncStatus').innerHTML = collecting()
+      ? `Responses are sent anonymously.${pending ? ` ${pending} waiting to send.` : ''}`
+      : 'Data collection is off. Nothing is sent to anyone. If you check in, only your date, timepoint, and score are kept, on this device, so you can see your own history.';
+  }
+
+
+  function submitCheckin() {
+    const meta = { timepoint: document.getElementById('ciTime').value, site: document.getElementById('ciSite').value, role: document.getElementById('ciRole').value };
+    if (!meta.timepoint || (collecting() && (!meta.site || !meta.role))) {
+      setMsg('ciMsg', collecting() ? 'Choose a timepoint, site, and role.' : 'Choose a timepoint.', false); return;
+    }
+    const answers = {};
+    const allItems = CHECKIN.concat(...CONFIG.instruments.map(i => i.items));
+    for (const it of allItems) {
+      const v = answer(it.id);
+      if (v === null) { setMsg('ciMsg', 'Answer every statement before submitting.', false); return; }
+      answers[it.id] = v;
+    }
+    const scored = CHECKIN.map(it => it.rev ? 6 - answers[it.id] : answers[it.id]);
+    const index = scored.reduce((a, b) => a + b, 0) / scored.length;
+    track('checkin', Object.assign(meta, { answers }));
+    const hist = store.get('phoenixHistory', []);
+    hist.unshift({ date: today(), timepoint: meta.timepoint, index: Math.round(index * 10) / 10 });
+    store.set('phoenixHistory', hist);
+    clearRadios(allItems.map(i => i.id));
+    renderHistory();
+    const el = document.getElementById('ciMsg');
+    el.className = 'msg ok';
+    el.innerHTML = (collecting() ? 'Check in submitted.' : 'Check in saved on this device only.') + ' Thank you. If any of this felt heavy, confidential support is listed under <a href="#" onclick="showSection(\'resources\'); return false;" style="color:var(--primary);">Talk to someone</a>. You do not need a crisis to use it.';
+  }
+
+
+  const FEEL_LOW = 'Very low', FEEL_HIGH = 'Very good';
+  function saveFeeling() {
+    if (!collecting()) return;
+    const before = answer('feelBefore'), after = answer('feelAfter');
+    if (after === null) { setMsg('feelMsg', 'Choose how you are feeling now.', false); return; }
+    track('feeling', { before, after });
+    document.getElementById('feelMsg').dataset.saved = '1';
+    setMsg('feelMsg', 'Ratings saved. Thank you.', true);
+  }
+
+  function logRound() {
+    if (!collecting()) return;
+    const size = Number(document.getElementById('logSize').value);
+    const site = document.getElementById('logSite').value;
+    const trigger = document.getElementById('logTrigger').value;
+    const leaderFirst = (document.querySelector('input[name="logLeader"]:checked') || {}).value;
+    if (!size || !site || !trigger || !leaderFirst) { setMsg('logMsg', 'Fill in all four fields to log the round.', false); return; }
+    track('round_logged', { size, site, trigger, leaderFirst });
+    setMsg('logMsg', 'Round logged.', true);
+  }
+
+  function renderHistory() {
+    const h = store.get('phoenixHistory', []);
+    document.getElementById('history').innerHTML = h.length
+      ? h.map(r => `<div class="history-row"><span>${r.date} · ${r.timepoint}</span><span style="color:var(--primary);">${r.index.toFixed(1)}</span></div>`).join('')
+      : '<p class="muted">No check ins yet. Your baseline is the first step.</p>';
+  }
+
+  // Gray out what cannot be used while data collection is off, and say why.
+  function applySwitch() {
+    if (collecting()) return;
+    const note = text => { const n = document.createElement('span'); n.className = 'off-note'; n.textContent = text; return n; };
+    const off = (el, after, text) => {
+      el.classList.add('is-off');
+      el.querySelectorAll('input, select, textarea, button').forEach(x => { x.disabled = true; });
+      after.after(note(text));
+    };
+    const share = document.getElementById('shareCard');
+    off(share, share.querySelector('h3'), 'Not open yet. There is no way to receive moments right now.');
+    const log = document.getElementById('logCard');
+    off(log, log.querySelector('.muted'), 'Not open yet. Rounds are not being logged right now.');
+    const tile = document.getElementById('shareTile');
+    tile.disabled = true;
+    tile.classList.add('is-off');
+    tile.querySelector('p').textContent = 'Not open yet.';
+    const save = document.getElementById('feelSave');
+    save.disabled = true;
+    save.classList.add('off-field');
+    save.after(note('Saving is off for now. You can still use the scale to notice how you feel.'));
+    ['ciSite', 'ciRole'].forEach(id => {
+      const f = document.getElementById(id);
+      f.disabled = true;
+      f.classList.add('off-field');
+      f.options[0].textContent = 'Not needed now';
+    });
+  }
+
+  function initMeasure() {
+    options('ciTime', CONFIG.timepoints);
+    options('ciSite', CONFIG.sites);
+    options('ciRole', CONFIG.roles);
+    options('logSite', CONFIG.sites);
+    let html = CHECKIN.map(it => itemHTML(it, 5, 'Strongly disagree', 'Strongly agree')).join('');
+    CONFIG.instruments.forEach(ins => {
+      html += `<h3 style="margin-top:26px;">${ins.title}</h3>` + ins.items.map(it => itemHTML(it, ins.points || 5, ins.low || '', ins.high || '')).join('');
+    });
+    document.getElementById('ciItems').innerHTML = html;
+    document.getElementById('feelBeforeScale').innerHTML = scaleHTML('feelBefore', 5, FEEL_LOW, FEEL_HIGH);
+    document.getElementById('feelAfterScale').innerHTML = scaleHTML('feelAfter', 5, FEEL_LOW, FEEL_HIGH);
+    document.querySelectorAll('.resource[data-track]').forEach(r => {
+      r.style.cursor = 'pointer';
+      r.addEventListener('click', () => track('resource_tap', { resource: r.dataset.track }));
+    });
+    renderHistory(); renderSync(); flush();
+  }
+
+  let discReturn = null;
+  function openDisclaimer() {
+    discReturn = document.activeElement;
+    document.getElementById('disclaimer').hidden = false;
+    const box = document.querySelector('.disc-inner');
+    box.scrollTop = 0;
+    box.focus({ preventScroll: true });
+  }
+  function closeDisclaimer() {
+    document.getElementById('disclaimer').hidden = true;
+    if (discReturn && discReturn.focus) discReturn.focus();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('disclaimer').hidden) closeDisclaimer(); });
+
+  // Problem reports go to the developer by email.
+  const DEV_EMAIL = 'michael.kutner@yale.edu';
+  function currentScreen() {
+    const s = [...document.querySelectorAll('section.section')].find(x => x.style.display !== 'none');
+    return s ? s.id : 'unknown';
+  }
+  function reportProblem(detail) {
+    const body = 'What happened:\n\n\nWhat I expected:\n\n\n---\nScreen: ' + currentScreen() +
+      '\nDevice: ' + navigator.userAgent + '\nTime: ' + new Date().toString() + (detail ? '\nError: ' + detail : '');
+    const a = document.createElement('a');
+    a.href = 'mailto:' + DEV_EMAIL + '?subject=' + encodeURIComponent('Phoenix: problem report') + '&body=' + encodeURIComponent(body);
+    a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  let errShown = false;
+  function showErrorBanner(msg) {
+    if (errShown) return;
+    errShown = true;
+    const b = document.createElement('div');
+    b.className = 'err-banner';
+    b.setAttribute('role', 'alert');
+    const t = document.createElement('span');
+    t.textContent = 'Something went wrong in Phoenix. Would you let Dr. Kutner know?';
+    const send = document.createElement('button');
+    send.className = 'primary'; send.textContent = 'Email the developer';
+    send.onclick = () => { reportProblem(msg); b.remove(); };
+    const x = document.createElement('button');
+    x.className = 'secondary'; x.textContent = 'Dismiss';
+    x.onclick = () => b.remove();
+    b.append(t, send, x);
+    document.body.appendChild(b);
+  }
+  window.addEventListener('error', e => {
+    const m = e.message || '';
+    if (!m || m === 'Script error.' || m.includes('ResizeObserver')) return;
+    showErrorBanner(m + (e.lineno ? ' (line ' + e.lineno + ')' : ''));
+  });
+
+  function goShare() {
+    showSection('rewards');
+    requestAnimationFrame(() => document.getElementById('shareCard').scrollIntoView({ block: 'start' }));
+  }
+
+  // Navigation
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    const NAV_GROUP = { reset: 'solo', rewards: 'solo', hazards: 'learn', references: 'learn', about: 'learn' };
+    document.querySelectorAll(`nav button[data-section="${NAV_GROUP[id] || id}"]`).forEach(b => b.classList.add('active'));
+    document.querySelector('.support-pill').classList.toggle('active', id === 'resources');
+    window.scrollTo(0, 0);
+    if (id === 'resources') track('resources_view');
+    if (id !== 'reset' && tb && tb.running && !tb.paused) togglePause();
+  }
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.addEventListener('click', () => showSection(btn.dataset.section));
+  });
+
+  // Impact Round timer & steps
+  let timerInterval;
+  let timeLeft = 300;
+  const steps = ['step0','step1','step2','step3','step4'];
+  let currentStep = 0;
+
+  function startRound() {
+    document.getElementById('startArea').style.display = 'none';
+    document.getElementById('resetBtn').style.display = 'inline-block';
+    showStep(0);
+    showRoundCard();
+  }
+
+  function showRoundCard() {
+    const card = document.getElementById('timer').closest('.card');
+    const header = document.querySelector('header').offsetHeight;
+    const top = card.getBoundingClientRect().top + window.scrollY - header - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  function beginRound() {
+    currentStep = 1;
+    showStep(1);
+    showRoundCard();
+    timeLeft = 300;
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      document.getElementById('timer').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        showStep(4);
+        showRoundCard();
+        track('round_completed');
+      }
+      // Auto-advance rough timing
+      if (timeLeft === 280) showStep(2); // leader opens for 20 s
+      if (timeLeft === 75) showStep(3);  // last 75s
+    }, 1000);
+  }
+
+  function showStep(n) {
+    steps.forEach(id => document.getElementById(id).classList.remove('active'));
+    if (n >= 0) document.getElementById(steps[n]).classList.add('active');
+  }
+
+  function resetRound() {
+    clearInterval(timerInterval);
+    timeLeft = 300;
+    document.getElementById('timer').textContent = '5:00';
+    document.getElementById('startArea').style.display = 'block';
+    document.getElementById('resetBtn').style.display = 'none';
+    clearRadios(['feelBefore', 'feelAfter']);
+    ['feelMsg', 'logMsg'].forEach(id => { const el = document.getElementById(id); el.textContent = ''; });
+    showStep(-1);
+  }
+
+  // Hazards detail
+  const hazardContent = {
+    suffering: `<h3>Suffering and loss</h3><p>Debilitating injury, pain during dressing changes, sudden deterioration, death, and distressed families. This is not new to anyone on the burn team, but we rarely name it in the moment.</p><p><strong>Risk:</strong> Intrusive memories, disrupted sleep, emotional spillover into home life and relationships.</p><p><strong>Mitigation:</strong> Short impact rounds at work. Leader models first. Do not wait to see if it \"sticks.\"</p>`,
+    errors: `<h3>Errors and near misses</h3><p>Inevitable in complex multidisciplinary care. Among the most painful exposures because they trigger guilt, shame, fear of litigation, and defensive practice.</p><p><strong>Mitigation:</strong> Lower the reporting threshold. Same day peer check in. Separate the emotional processing from the formal review.</p>`,
+    violence: `<h3>Threatening patients and families</h3><p>Verbal abuse or threats often rooted in fear, grief, and loss of control. Can produce hypervigilance and trauma symptoms in staff.</p><p><strong>Mitigation:</strong> Use existing care pathways. Debrief the impact. Leaders check in without assuming the person is \"fine.\"</p>`,
+    moral: `<h3>Moral injury</h3><p>Watching bad outcomes despite maximal effort. Systems inefficiencies that make the work feel transactional. Resource limits.</p><p><strong>Mitigation:</strong> Name it out loud (\"this is one of those cases\"). Protect at least one meaningful non metric activity each week.</p>`,
+    isolation: `<h3>Isolation</h3><p>Specialized unit + hybrid schedules and screen heavy work reduces the informal conversations that used to process hard cases.</p><p><strong>Mitigation:</strong> Use in person moments deliberately. Say yes to optional contact when energy allows. Leaders create at least one reliable connection point per week.</p>`,
+    identity: `<h3>Identity-based hazards</h3><p>Differential treatment related to gender, race, parenthood, disability, or other identities. Threatens belonging and the ability to practice according to one\'s values.</p><p><strong>Mitigation:</strong> Leaders set the stage that these experiences can be brought forward. Normalize openness about schedule and caregiving realities. Use formal pathways when needed.</p>`
+  };
+
+  function showHazard(key) {
+    const el = document.getElementById('hazard-detail');
+    el.innerHTML = hazardContent[key];
+    track('hazard_view', { hazard: key });
+    el.style.display = 'block';
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Highlight Reel treasure chest
+  const REEL = [
+    { key: 'handled', label: 'A situation you handled well', short: 'Handled well', items: [
+      { t: 'Swelling airway', text: 'The airway you secured when the face and neck were swelling and every eye in the room was on you.' },
+      { t: 'Bleeding excision', text: 'The excision that would not stop bleeding, and you stayed ahead of it.' },
+      { t: 'No reserve induction', text: 'The induction you steadied in a patient with no reserve left.' },
+      { t: 'Bearable dressing change', text: 'The dressing change you made bearable because your plan actually worked.' },
+      { t: 'Calm child', text: 'The frightened child you settled in holding so the parent could finally breathe.' },
+      { t: 'Three at once', text: 'The night you juggled three problems at once and none of them fell through.' },
+      { t: "Smooth handoff", text: "The handoff you gave so clearly that the next team had nothing left to guess." },
+      { t: "Caught it early", text: "The change you caught early, before it had a chance to become a crisis." },
+      { t: "Line in the hardest place", text: "The line you placed when there was almost no unburned skin left to work with." },
+      { t: "Plan B ready", text: "The moment plan A failed and your plan B was already in your hands." },
+      { t: "Long case, steady", text: "The twelve hour case you kept steady from the first incision to the last dressing." },
+      { t: "The block that worked", text: "The regional block that let a patient wake up comfortable after a painful surgery." },
+      { t: "Quiet transport", text: "The unstable transport you made look uneventful." },
+      { t: "Right call, fast", text: "The call you made quickly and correctly when there was no time to look anything up." },
+      { t: "Room turned around", text: "The tense room you turned around with one calm sentence." }
+    ]},
+    { key: 'feedback', label: 'Feedback you received', short: 'Feedback', items: [
+      { t: 'Glad it was you', text: 'The surgeon who said they were glad it was you in the room.' },
+      { t: 'Changed how they think', text: 'The resident who told you your teaching changed how they think.' },
+      { t: 'Thanks for checking in', text: 'The nurse who thanked you for checking in after a hard case.' },
+      { t: 'They remembered your name', text: 'The family who remembered your name.' },
+      { t: 'Pain under control', text: 'The patient who said the pain was finally under control.' },
+      { t: 'Trusted judgment', text: 'The colleague who came to you for advice because they trust your judgment.' },
+      { t: "Asked for you by name", text: "The patient who asked whether you would be there for the next surgery." },
+      { t: "The learner who returned", text: "The trainee who came back years later to tell you what they still use." },
+      { t: "A mentor\'s nod", text: "The senior colleague whose quiet nod told you that you got it right." },
+      { t: "The card in your desk", text: "The thank you card that is still somewhere in your desk." },
+      { t: "Arrived in perfect shape", text: "The ICU nurse who said the patient arrived in perfect shape." },
+      { t: "A hand on your arm", text: "The family member who held your arm and thanked you without words." },
+      { t: "Called you first", text: "The surgeon who called you first because they wanted your opinion." },
+      { t: "Safe to ask", text: "The evaluation comment that said you made it safe to ask questions." },
+      { t: "Asked to work with you", text: "The team that asked to work with you again." }
+    ]},
+    { key: 'skill', label: 'A skill you carry', short: 'Skill', items: [
+      { t: 'Ahead of the monitor', text: 'Seeing a patient turn before the monitor does.' },
+      { t: 'Resuscitation by the moment', text: 'Matching resuscitation to the moment, not just the formula.' },
+      { t: 'Analgesia that works', text: 'Building analgesia that works when opioids alone have stopped working.' },
+      { t: 'Keeping them warm', text: 'Keeping a patient warm through a long case with the room working against you.' },
+      { t: 'Teaching in a crisis', text: 'Teaching in the middle of a crisis without losing the thread.' },
+      { t: 'Calm room', text: 'Staying calm enough that the whole room stays calm.' },
+      { t: "Reading the room", text: "Sensing when a patient, a family, or a team needs something no one has said out loud." },
+      { t: "Airway judgment", text: "Knowing when to proceed and when to wait with a difficult airway." },
+      { t: "Fluid wisdom", text: "Giving enough fluid to keep a patient alive without drowning them." },
+      { t: "Explaining simply", text: "Explaining a complex plan so a frightened family can understand it." },
+      { t: "Ultrasound eye", text: "Finding the nerve, the vessel, or the answer on a blurry ultrasound screen." },
+      { t: "Ahead of the surgeon", text: "Being ready for what the surgeon needs before they ask." },
+      { t: "Closed loop calm", text: "Running a crisis with clear roles and closed loop communication." },
+      { t: "A child\'s trust", text: "Making a small child feel safe enough to fall asleep without fear." },
+      { t: "Calling early", text: "Recognizing when to call for help, and calling early." }
+    ]},
+    { key: 'integrity', label: 'An act of integrity', short: 'Integrity', items: [
+      { t: 'Speaking up', text: 'Saying \"I am not comfortable with this\" when silence would have been easier.' },
+      { t: 'Reporting the near miss', text: 'Reporting a near miss so the next team would be safer.' },
+      { t: 'Hard truth, kindly', text: 'Telling a family the hard truth with honesty and kindness.' },
+      { t: 'Comfort first', text: 'Advocating for a patient\'s comfort even when it slowed the day down.' },
+      { t: 'Owning it', text: 'Owning a mistake and helping make it right.' },
+      { t: 'Patience with anger', text: 'Meeting an angry, frightened family member with patience.' },
+      { t: "Calling the timeout", text: "Calling a timeout when something did not add up." },
+      { t: "Honest disclosure", text: "Telling a patient what went wrong, plainly and without hiding behind words." },
+      { t: "Protecting a learner", text: "Stepping in so a trainee did not carry blame that was not theirs." },
+      { t: "Right when unseen", text: "Doing the careful thing even when no one would have known the difference." },
+      { t: "Dignity under anesthesia", text: "Keeping a patient covered and their dignity intact while they could not protect it themselves." },
+      { t: "Standing with a colleague", text: "Supporting a colleague after their hardest case, without judgment." },
+      { t: "A voice for the patient", text: "Speaking for a patient who could not speak for themselves." },
+      { t: "Admitting uncertainty", text: "Saying \"I do not know, let me find out\" instead of guessing." },
+      { t: "Fair to everyone", text: "Treating every patient with the same care, whoever they were and however they came to you." }
+    ]}
+  ];
+
+  function openChest() {
+    const btn = document.getElementById('chestBtn');
+    if (btn.classList.contains('open')) return;
+    btn.classList.add('open');
+    btn.setAttribute('aria-label', 'Treasure chest, open');
+    document.getElementById('chestHint').textContent = 'Take a moment with each one. Which has been true for you?';
+    document.getElementById('reelItems').innerHTML = REEL.map((cat, i) => {
+      const text = cat.items[Math.floor(Math.random() * cat.items.length)].text;
+      return `<div class="reel-card" style="animation-delay:${0.45 + i * 0.35}s;"><small>${cat.label}</small><p>${escapeHTML(text)}</p></div>`;
+    }).join('');
+    document.getElementById('chestAgain').style.display = 'inline-block';
+    track('reel_open'); // count only
+  }
+
+  function reopenChest() {
+    const btn = document.getElementById('chestBtn');
+    btn.classList.remove('open');
+    document.getElementById('reelItems').innerHTML = '';
+    setTimeout(openChest, 450);
+  }
+
+  // Match the moments: memory game
+  const PAIRS = 6;
+  const game = { deck: [], open: [], matched: 0, moves: 0, lock: false };
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  function newGame() {
+    const pool = shuffle(REEL.flatMap(cat => cat.items.map(it => Object.assign({ cat: cat.short, label: cat.label }, it))));
+    const chosen = pool.slice(0, PAIRS);
+    game.deck = shuffle(chosen.flatMap((it, id) => [Object.assign({ id }, it), Object.assign({ id }, it)]));
+    game.open = []; game.matched = 0; game.moves = 0; game.lock = false;
+    document.getElementById('gameGrid').innerHTML = game.deck.map((c, i) => `
+      <button class="mcard" data-i="${i}" onclick="flipCard(${i})" aria-label="Hidden card">
+        <span class="mface mback"><span class="ember-dot"></span></span>
+        <span class="mface mfront"><small>${c.cat}</small>${escapeHTML(c.t)}</span>
+      </button>`).join('');
+    document.getElementById('gameFound').innerHTML = '';
+    updateGameBar();
+  }
+
+  let msTimer;
+  function showMatch(c) {
+    document.getElementById('msLabel').textContent = c.label;
+    document.getElementById('msText').textContent = c.text;
+    const btn = document.getElementById('msContinue');
+    btn.classList.remove('ready');
+    document.getElementById('matchShow').hidden = false;
+    clearTimeout(msTimer);
+    msTimer = setTimeout(() => { btn.classList.add('ready'); btn.focus(); }, 3000);
+  }
+  function closeMatch() {
+    document.getElementById('matchShow').hidden = true;
+    game.lock = false;
+    if (game.matched === PAIRS) {
+      document.getElementById('gameFound').insertAdjacentHTML('beforeend',
+        `<p class="msg ok" style="text-align:center;">All six collected in ${game.moves} moves. These are things you do that are easy to take for granted.</p>`);
+      track('game_complete');
+    }
+  }
+  function escapeHTML(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+  function submitMoment() {
+    if (!collecting()) return;
+    const category = document.getElementById('moCat').value;
+    const text = document.getElementById('moText').value.trim();
+    if (!category || text.length < 10) { setMsg('moMsg', 'Choose a kind of moment and write at least a sentence.', false); return; }
+    track('moment_submit', { category, text });
+    document.getElementById('moText').value = '';
+    document.getElementById('moCat').value = '';
+    setMsg('moMsg', 'Shared. Thank you. It will appear once approved.', true);
+  }
+
+  // Approved team moments from REDCap join the deck.
+  function loadTeamMoments() {
+    if (!collecting()) return;
+    fetch(CONFIG.endpoint).then(r => r.ok ? r.json() : []).then(list => {
+      if (!Array.isArray(list)) return;
+      list.forEach(m => {
+        const cat = REEL.find(c => c.key === m.category);
+        if (cat && m.title && m.text) cat.items.push({ t: String(m.title).slice(0, 40), text: String(m.text).slice(0, 280), team: true });
+      });
+    }).catch(() => {});
+  }
+
+  function updateGameBar() {
+    document.getElementById('gameMoves').textContent = `Moves ${game.moves}`;
+    document.getElementById('gamePairs').textContent = `Pairs ${game.matched} of ${PAIRS}`;
+  }
+
+  function cardEl(i) { return document.querySelector(`.mcard[data-i="${i}"]`); }
+
+  function flipCard(i) {
+    const el = cardEl(i);
+    if (game.lock || el.classList.contains('flipped')) return;
+    el.classList.add('flipped');
+    el.setAttribute('aria-label', game.deck[i].t);
+    game.open.push(i);
+    if (game.open.length < 2) return;
+    game.moves++;
+    const [a, b] = game.open;
+    game.open = [];
+    if (game.deck[a].id === game.deck[b].id) {
+      [a, b].forEach(k => cardEl(k).classList.add('matched'));
+      game.matched++;
+      const c = game.deck[a];
+      document.getElementById('gameFound').insertAdjacentHTML('beforeend',
+        `<div class="reel-card"><small>${c.label}</small><p>${escapeHTML(c.text)}</p></div>`);
+      game.lock = true;
+      setTimeout(() => showMatch(c), 450);
+    } else {
+      game.lock = true;
+      setTimeout(() => {
+        [a, b].forEach(k => { const e = cardEl(k); e.classList.remove('flipped'); e.setAttribute('aria-label', 'Hidden card'); });
+        game.lock = false;
+      }, 950);
+    }
+    updateGameBar();
+  }
+
+  // Reset: brief reminder cue, then a falling block game (imagery competing task)
+  const TB_COLORS = ['#C96A4A', '#E3B061', '#5FA8A0', '#6F8FC9', '#D9C3A5', '#C9787F', '#8FB98A'];
+  const TB_SHAPES = [
+    [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+    [[1,1],[1,1]],
+    [[0,1,0],[1,1,1],[0,0,0]],
+    [[0,1,1],[1,1,0],[0,0,0]],
+    [[1,1,0],[0,1,1],[0,0,0]],
+    [[1,0,0],[1,1,1],[0,0,0]],
+    [[0,0,1],[1,1,1],[0,0,0]]
+  ];
+  let tb = null, tbCue = null, tbCs = 24;
+
+  function rsShow(n) { ['rs0','rs1','rs2','rs3'].forEach((id, i) => document.getElementById(id).style.display = i === n ? (n === 2 ? 'block' : 'block') : 'none'); }
+  function resetIntro() { if (tb) tb.running = false; clearInterval(tbCue); rsShow(0); }
+
+  function resetCue() {
+    const minutes = Number((document.querySelector('input[name="rsLen"]:checked') || {}).value || 20);
+    rsShow(1);
+    let n = 10;
+    document.getElementById('rsCueTimer').textContent = n;
+    clearInterval(tbCue);
+    tbCue = setInterval(() => {
+      n--;
+      document.getElementById('rsCueTimer').textContent = n;
+      if (n <= 0) { clearInterval(tbCue); startReset(minutes); }
+    }, 1000);
+  }
+
+  function tbSize() {
+    const main = document.querySelector('main');
+    const header = document.querySelector('header').offsetHeight;
+    const byWidth = Math.floor((main.clientWidth - 40 - 92) / 10);
+    const byHeight = Math.floor((window.innerHeight - header - 220) / 20);
+    tbCs = Math.max(14, Math.min(28, byWidth, byHeight));
+    const dpr = window.devicePixelRatio || 1;
+    const setup = (cv, w, h) => { cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); };
+    setup(document.getElementById('tbBoard'), tbCs * 10, tbCs * 20);
+    setup(document.getElementById('tbNext'), 78, 78);
+  }
+
+  function startReset(minutes) {
+    rsShow(2);
+    tbSize();
+    tb = { board: Array.from({ length: 20 }, () => Array(10).fill(0)), bag: [], piece: null, next: null,
+           lines: 0, acc: 0, last: 0, elapsed: 0, duration: minutes * 60000, planned: minutes, paused: false, running: true };
+    document.getElementById('tbPause').textContent = 'Pause';
+    tbSpawn();
+    updateResetBar();
+    const top = document.getElementById('rs2').getBoundingClientRect().top + window.scrollY - document.querySelector('header').offsetHeight - 8;
+    window.scrollTo(0, top);
+    requestAnimationFrame(tbLoop);
+  }
+
+  function tbFromBag() {
+    if (!tb.bag.length) tb.bag = shuffle([0, 1, 2, 3, 4, 5, 6]);
+    const i = tb.bag.pop();
+    return { m: TB_SHAPES[i].map(r => r.slice()), c: i + 1 };
+  }
+  function tbCollide(m, x, y) {
+    for (let r = 0; r < m.length; r++) for (let c = 0; c < m[r].length; c++) {
+      if (!m[r][c]) continue;
+      const nx = x + c, ny = y + r;
+      if (nx < 0 || nx >= 10 || ny >= 20) return true;
+      if (ny >= 0 && tb.board[ny][nx]) return true;
+    }
+    return false;
+  }
+  function tbSpawn() {
+    const p = tb.next || tbFromBag();
+    tb.next = tbFromBag();
+    p.x = Math.floor((10 - p.m[0].length) / 2);
+    p.y = p.m[0].every(v => !v) ? -1 : 0;
+    tb.piece = p;
+    if (tbCollide(p.m, p.x, p.y)) {
+      tb.board = Array.from({ length: 20 }, () => Array(10).fill(0));
+      document.getElementById('rsLines').textContent = 'Board cleared, keep going';
+      setTimeout(updateResetBar, 1800);
+    }
+  }
+  function tbMove(dx, dy) {
+    const p = tb.piece;
+    if (tbCollide(p.m, p.x + dx, p.y + dy)) return false;
+    p.x += dx; p.y += dy; return true;
+  }
+  function tbRotate() {
+    const p = tb.piece;
+    const m = p.m[0].map((_, i) => p.m.map(r => r[i]).reverse());
+    for (const k of [0, -1, 1, -2, 2]) if (!tbCollide(m, p.x + k, p.y)) { p.m = m; p.x += k; return; }
+  }
+  function tbLock() {
+    const p = tb.piece;
+    p.m.forEach((row, r) => row.forEach((v, c) => { if (v && p.y + r >= 0) tb.board[p.y + r][p.x + c] = p.c; }));
+    for (let r = 19; r >= 0; r--) {
+      if (tb.board[r].every(v => v)) { tb.board.splice(r, 1); tb.board.unshift(Array(10).fill(0)); tb.lines++; r++; }
+    }
+    updateResetBar();
+    tbSpawn();
+  }
+  function tbStep() { if (!tbMove(0, 1)) tbLock(); tb.acc = 0; }
+  function tbAct(a) {
+    if (!tb || !tb.running || tb.paused) return;
+    if (a === 'left') tbMove(-1, 0);
+    else if (a === 'right') tbMove(1, 0);
+    else if (a === 'rotate') tbRotate();
+    else if (a === 'down') tbStep();
+    else if (a === 'drop') { while (tbMove(0, 1)); tbLock(); tb.acc = 0; }
+    tbDraw();
+  }
+
+  function tbCell(ctx, x, y, cs, color) {
+    ctx.fillStyle = color;
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x + 1, y + 1, cs - 2, cs - 2, 4); ctx.fill(); }
+    else ctx.fillRect(x + 1, y + 1, cs - 2, cs - 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fillRect(x + 4, y + 3, cs - 8, 2);
+  }
+  function tbDraw() {
+    const ctx = document.getElementById('tbBoard').getContext('2d');
+    const cs = tbCs;
+    ctx.clearRect(0, 0, cs * 10, cs * 20);
+    ctx.strokeStyle = 'rgba(110,120,135,0.14)';
+    ctx.lineWidth = 1;
+    for (let x = 1; x < 10; x++) { ctx.beginPath(); ctx.moveTo(x * cs + 0.5, 0); ctx.lineTo(x * cs + 0.5, cs * 20); ctx.stroke(); }
+    for (let y = 1; y < 20; y++) { ctx.beginPath(); ctx.moveTo(0, y * cs + 0.5); ctx.lineTo(cs * 10, y * cs + 0.5); ctx.stroke(); }
+    tb.board.forEach((row, r) => row.forEach((v, c) => { if (v) tbCell(ctx, c * cs, r * cs, cs, TB_COLORS[v - 1]); }));
+    const p = tb.piece;
+    p.m.forEach((row, r) => row.forEach((v, c) => { if (v && p.y + r >= 0) tbCell(ctx, (p.x + c) * cs, (p.y + r) * cs, cs, TB_COLORS[p.c - 1]); }));
+    const nx = document.getElementById('tbNext').getContext('2d');
+    nx.clearRect(0, 0, 78, 78);
+    const m = tb.next.m, ncs = 16;
+    const rows = m.filter(r => r.some(v => v)), cols = m[0].map((_, i) => m.some(r => r[i])).filter(Boolean).length;
+    const ox = (78 - cols * ncs) / 2, oy = (78 - rows.length * ncs) / 2;
+    const firstCol = m[0].map((_, i) => m.some(r => r[i])).indexOf(true);
+    rows.forEach((row, r) => row.forEach((v, c) => { if (v) tbCell(nx, ox + (c - firstCol) * ncs, oy + r * ncs, ncs, TB_COLORS[tb.next.c - 1]); }));
+    if (tb.paused) {
+      ctx.fillStyle = 'rgba(11,21,32,0.7)'; ctx.fillRect(0, 0, cs * 10, cs * 20);
+      ctx.fillStyle = '#EEF2F0'; ctx.font = '600 18px -apple-system, Segoe UI, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Paused', cs * 5, cs * 10);
+    }
+  }
+
+  function updateResetBar() {
+    const left = Math.max(0, tb.duration - tb.elapsed);
+    const m = Math.floor(left / 60000), sec = Math.floor((left % 60000) / 1000);
+    document.getElementById('rsClock').textContent = `${m}:${String(sec).padStart(2, '0')} left`;
+    document.getElementById('rsLines').textContent = `Lines ${tb.lines}`;
+  }
+
+  function tbLoop(ts) {
+    if (!tb || !tb.running) return;
+    const dt = tb.last ? Math.min(ts - tb.last, 250) : 0;
+    tb.last = ts;
+    if (!tb.paused) {
+      tb.elapsed += dt;
+      tb.acc += dt;
+      if (tb.elapsed >= tb.duration) { finishReset(); return; }
+      if (tb.acc >= Math.max(180, 800 - tb.lines * 15)) tbStep();
+      if (Math.floor(tb.elapsed / 1000) !== Math.floor((tb.elapsed - dt) / 1000)) {
+        const keep = document.getElementById('rsLines').textContent;
+        updateResetBar();
+        if (keep.startsWith('Board')) document.getElementById('rsLines').textContent = keep;
+      }
+      tbDraw();
+    }
+    requestAnimationFrame(tbLoop);
+  }
+
+  function togglePause() {
+    if (!tb || !tb.running) return;
+    tb.paused = !tb.paused;
+    document.getElementById('tbPause').textContent = tb.paused ? 'Resume' : 'Pause';
+    tbDraw();
+  }
+
+  function finishReset() {
+    if (!tb || !tb.running) return;
+    tb.running = false;
+    const minutes = Math.round(tb.elapsed / 60000);
+    // Say nothing about stopping early.
+    document.getElementById('rsDoneText').hidden = minutes < 1;
+    document.getElementById('rsDoneText').textContent = minutes < 1
+      ? ''
+      : `You played for ${minutes} minute${minutes === 1 ? '' : 's'} and cleared ${tb.lines} line${tb.lines === 1 ? '' : 's'}.`;
+    track('reset_complete', { minutes, planned: tb.planned });
+    rsShow(3);
+  }
+
+  document.querySelectorAll('.tb-controls button').forEach(b => {
+    let hold, rep;
+    const act = b.dataset.act;
+    const stop = () => { clearTimeout(hold); clearInterval(rep); };
+    b.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      tbAct(act);
+      if (act === 'left' || act === 'right' || act === 'down') hold = setTimeout(() => { rep = setInterval(() => tbAct(act), 70); }, 200);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
+  });
+  document.addEventListener('keydown', e => {
+    if (!tb || !tb.running || document.getElementById('reset').style.display === 'none') return;
+    const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'rotate', ArrowDown: 'down', ' ': 'drop' };
+    if (e.key === 'p' || e.key === 'P') { togglePause(); return; }
+    if (map[e.key]) { e.preventDefault(); tbAct(map[e.key]); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && tb && tb.running && !tb.paused) togglePause(); });
+
+  // Init
+  clearOldRecords();
+  loadTeamMoments();
+  newGame();
+  initMeasure();
+  applySwitch();
+  showSection('home');
+</script>
+<script>
+  // Links from the two doors page open the matching part of the app
+  (function () {
+    function open() {
+      var id = location.hash.slice(1);
+      if (id === 'disclaimer') openDisclaimer();
+      else if (id === 'about' || id === 'references') showSection(id);
+    }
+    window.addEventListener('hashchange', open);
+    open();
+  })();
+</script>
+</body>
+</html>
