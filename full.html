@@ -346,6 +346,12 @@
   .code-chip { color: var(--primary); }
   footer { color: var(--muted); border-top: 1px solid var(--border); background: var(--surface); }
   footer a { color: var(--muted); }
+  .texts { margin-top: 10px; }
+  .texts summary { cursor: pointer; color: var(--intensity); font-weight: 600; padding: 10px 0; }
+  .txt { background: var(--inset); border-radius: 8px; padding: 14px 16px; margin: 0 0 12px; }
+  .txt p { margin: 4px 0 10px; user-select: text; -webkit-user-select: text; }
+  .texts ul { padding-left: 20px; }
+  .texts li { margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -768,6 +774,16 @@
         <div>
           <strong>Peer check in</strong><br>
           <span class="muted">One teammate reaches out within 24 hours after a hard case</span>
+          <details class="texts" id="texts"><summary>Not sure what to say?</summary>
+            <p>You don't need perfect words. A short message is enough. Pick one, change it to sound like you, and send it.</p>
+            <div class="txt"><b>Right after</b><p>I just heard about tonight, and I'm so sorry. Whatever you're feeling right now is understandable. You don't need to answer this. I'm here if you'd like to talk. Please take care getting home.</p><button class="secondary" type="button" aria-label="Copy this message: Right after">Copy</button></div>
+            <div class="txt"><b>The next morning</b><p>I heard about last night, and I'm so sorry. That is a hard thing to carry home. I hope you can get some rest today. No need to reply. I'm here whenever you want to talk.</p><button class="secondary" type="button" aria-label="Copy this message: The next morning">Copy</button></div>
+            <div class="txt"><b>A few days later</b><p>Thinking of you today. No need to reply. I'm around if you'd like to talk or get coffee.</p><button class="secondary" type="button" aria-label="Copy this message: A few days later">Copy</button></div>
+            <div class="txt"><b>If you were there too</b><p>That was a hard one, and I'm still thinking about it. I'm glad we were there together. How are you doing?</p><button class="secondary" type="button" aria-label="Copy this message: If you were there too">Copy</button></div>
+            <p><b>Helpful to know</b></p>
+            <ul><li>If they may be asleep, wait until morning.</li><li>Leave out the patient's name and any details about the case.</li><li>Do not ask what happened, look for a reason, or say "at least" or "everything happens for a reason."</li><li>If they do not answer, that is all right. Check in once more in a few days.</li><li>Send your own message first. Share Phoenix later, if at all.</li></ul>
+            <p><b>If they sound hopeless or unsafe, call them instead of texting. If you are worried about their safety, call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>.</b></p>
+          </details>
         </div>
       </div>
       <div class="resource" data-track="debrief">
@@ -943,7 +959,7 @@
   Developed by Michael S. Kutner, MD, Director of Burn Anesthesia, Connecticut Burn Center, and Coordinator, Yale Anesthesiology Residency Burn Elective<br>
   <a href="#" onclick="showSection('about'); return false;">About</a> · <a href="#" onclick="showSection('references'); return false;">References</a> · <a href="#" onclick="openDisclaimer(); return false;">Disclaimer</a> · <a href="#" onclick="reportProblem(); return false;">Report a problem</a><br>
   <a href="./">Back to the two doors</a><br>
-  Version 2.2, updated December 26, 2026
+  Version 2.3, updated December 26, 2026
 </footer>
 
 <div class="match-show" id="disclaimer" hidden onclick="if (event.target === this) closeDisclaimer()">
@@ -1734,6 +1750,15 @@
     window.addEventListener('hashchange', open);
     open();
   })();
+</script>
+<script>
+  // Copy a suggested message. Nothing is recorded.
+document.querySelectorAll('#texts .txt button').forEach(b=>b.onclick=async()=>{
+  const p=b.previousElementSibling;clearTimeout(b.t);
+  try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}
+  catch(e){getSelection().selectAllChildren(p);b.textContent='Selected. Copy it from above.'}
+  b.t=setTimeout(()=>b.textContent='Copy',2500);
+});
 </script>
 </body>
 </html>

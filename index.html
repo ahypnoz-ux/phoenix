@@ -302,6 +302,17 @@ body.playing footer{display:none}
 .who a{display:inline-flex;align-items:center;min-height:44px;color:#9cc6f5;overflow-wrap:anywhere}
 #s-talk ul{margin:0;padding-left:20px;color:#dbe2e8;display:grid;gap:6px}
 </style>
+<style>
+#texts>*{margin:0 0 14px}
+#texts>.txt+p{margin-top:24px}
+#texts .txt p{margin:0}
+#texts ul{margin:0 0 18px}
+.txt{background:#0f1b28;border-radius:10px;padding:14px 18px;display:grid;gap:8px}
+.txt b{color:#ffb878;font-size:16px}
+.txt p{user-select:text;-webkit-user-select:text}
+#s-talk .txt .alt{min-height:44px;padding:0 20px;justify-self:start;font-size:16px}
+#texts a{color:#9cc6f5}
+</style>
 <section class="step" id="s-talk" hidden>
   <button class="back" id="b-talkback">‹ Back</button>
   <div>
@@ -330,6 +341,16 @@ body.playing footer{display:none}
   <div>
     <h2>Someone on the team</h2>
     <div class="who"><b>Peer check in</b><span>One teammate reaches out within 24 hours after a hard case.</span></div>
+    <details class="why" id="texts"><summary>Not sure what to say?</summary>
+      <p>You don't need perfect words. A short message is enough. Pick one, change it to sound like you, and send it.</p>
+      <div class="txt"><b>Right after</b><p>I just heard about tonight, and I'm so sorry. Whatever you're feeling right now is understandable. You don't need to answer this. I'm here if you'd like to talk. Please take care getting home.</p><button class="alt" type="button" aria-label="Copy this message: Right after">Copy</button></div>
+      <div class="txt"><b>The next morning</b><p>I heard about last night, and I'm so sorry. That is a hard thing to carry home. I hope you can get some rest today. No need to reply. I'm here whenever you want to talk.</p><button class="alt" type="button" aria-label="Copy this message: The next morning">Copy</button></div>
+      <div class="txt"><b>A few days later</b><p>Thinking of you today. No need to reply. I'm around if you'd like to talk or get coffee.</p><button class="alt" type="button" aria-label="Copy this message: A few days later">Copy</button></div>
+      <div class="txt"><b>If you were there too</b><p>That was a hard one, and I'm still thinking about it. I'm glad we were there together. How are you doing?</p><button class="alt" type="button" aria-label="Copy this message: If you were there too">Copy</button></div>
+      <p><b>Helpful to know</b></p>
+      <ul><li>If they may be asleep, wait until morning.</li><li>Leave out the patient's name and any details about the case.</li><li>Do not ask what happened, look for a reason, or say "at least" or "everything happens for a reason."</li><li>If they do not answer, that is all right. Check in once more in a few days.</li><li>Send your own message first. Share Phoenix later, if at all.</li></ul>
+      <p><b>If they sound hopeless or unsafe, call them instead of texting. If you are worried about their safety, call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>.</b></p>
+    </details>
     <div class="who"><b>Longer debrief</b><span>If the five minute round is not enough, ask for a private conversation.</span></div>
   </div>
   <div>
@@ -356,7 +377,7 @@ body.playing footer{display:none}
   <p class="care">Phoenix is not a substitute for professional care.</p>
   <p>Developed by Michael S. Kutner, MD</p>
   <p class="fl"><a href="full.html#about">About</a><a href="full.html#references">References</a><a href="full.html#disclaimer">Disclaimer</a><a href="full.html#about">Report a problem</a></p>
-  <p>Version 2.2, updated December 26, 2026</p>
+  <p>Version 2.3, updated December 26, 2026</p>
 </footer>
 </div>
 
@@ -426,6 +447,12 @@ $('r-next').onclick=()=>{if(part<ROUND.length-1)round(part+1);else{clearInterval
 $('b-workback').onclick=()=>{began=0;show('s-pick')};
 $('r-back').onclick=()=>part?round(part-1):show('s-work');
 $('b-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copied').textContent='Copied. Now paste it into a text to your team.'}catch(e){getSelection().selectAllChildren($('msg'));$('copied').textContent='The message below is selected. Copy it from there.'}};
+document.querySelectorAll('#texts .txt button').forEach(b=>b.onclick=async()=>{
+  const p=b.previousElementSibling;clearTimeout(b.t);
+  try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}
+  catch(e){getSelection().selectAllChildren(p);b.textContent='Selected. Copy it from above.'}
+  b.t=setTimeout(()=>b.textContent='Copy',2500);
+});
 $('b-lead').onclick=()=>show('s-home');
 // A link ending in #on-my-own opens that path without the doors
 const straight=()=>{if(location.hash==='#on-my-own')show('s-home')};
