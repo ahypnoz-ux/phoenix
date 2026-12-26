@@ -16,7 +16,8 @@ Phoenix is an educational and team-support resource. It is not professional ment
 
 Michael S. Kutner, M.D.
 Assistant Professor of Anesthesiology, Yale University School of Medicine
-Director of the Anesthesia Burn Elective
+Director of Burn Anesthesia, Connecticut Burn Center  
+Coordinator, Yale Anesthesiology Residency Burn Elective
 michael.kutner@yale.edu
 
 Please report problems or suggestions by email. Do not include patient information.
