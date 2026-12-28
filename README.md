@@ -4,7 +4,7 @@ Occupational wellbeing toolkit for the burn anesthesia team at the Connecticut B
 
 **Open the app:** https://ahypnoz-ux.github.io/phoenix/
 
-Phoenix guides a five minute Impact Round after hard cases, collects brief anonymous before and after ratings, offers an evidence based break time game to reduce intrusive memories, a highlight reel of what the team does well, and one tap access to EAP, SHARE, Title IX, and crisis support.
+Phoenix guides a five minute Impact Round after hard cases, offers a break time game that may help hard moments come back less often, a highlight reel of what the team does well, and one tap access to EAP, SHARE, Title IX, and crisis support.
 
 Principles drawn from Dr. Andrea Asnes's Department of Surgery Grand Rounds, "The Occupational Hazards and Rewards of Medicine: Strategies to Maintain Professional Wellbeing," Yale School of Medicine, November 6, 2026.
 

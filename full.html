@@ -399,7 +399,7 @@
     <h2>On your own</h2>
     <p class="muted">For a break or later at home, at your own pace.</p>
     <div class="tile-grid">
-      <button class="tile" onclick="showSection('reset')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span><span class="tile-body"><h3>Reset</h3><p>A brief reminder and a visual block game that helps keep a hard moment from replaying.</p></span></button>
+      <button class="tile" onclick="showSection('reset')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span><span class="tile-body"><h3>Reset</h3><p>A brief reminder and a visual block game that may help keep a hard moment from replaying.</p></span></button>
       <button class="tile" onclick="showSection('rewards')"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></svg></span><span class="tile-body"><h3>Highlight reel</h3><p>Open the treasure chest or play Match the moments to reconnect with what you do well.</p></span></button>
     </div>
 
@@ -473,14 +473,13 @@
       <div id="step2" class="step">
         <h3>Round the group (≈3 min)</h3>
         <div class="script">
-          "Same question for everyone else: one thing that stuck from today or this case. No need to explain it or solve anything. Just name it."
+          "Same question for everyone else. Share one thing that stuck if you want to. No need to explain it or solve anything. Passing is fine, and we won't discuss what happened clinically."
         </div>
         <p>Possible answers you might hear:</p>
         <ul style="margin-left:20px; color:var(--text);">
           <li>"The patient's face when we took the dressing down."</li>
           <li>"How long the family sat there after we told them the graft didn't take."</li>
           <li>"Feeling like we did everything right and it still went badly."</li>
-          <li>"Wondering if I should have pushed harder for more time."</li>
         </ul>
         <p>If someone says "nothing," move on. If someone goes long: "Got it, thanks. Next."</p>
       </div>
@@ -488,13 +487,15 @@
       <div id="step3" class="step">
         <h3>Close (30–45 sec)</h3>
         <div class="script">
-          "Thank you. Talking about it here may help keep it from following you home. If anything from this case is still sitting with you later, find one of us or use the EAP contacts. Otherwise we're done."
+          "Thank you. Talking about it here may help keep it from following you home. If anything from this case is still sitting with you later, find one of us or use the EAP contacts. I will check in with each of you by this time tomorrow."
         </div>
+        <p>Name who will do the peer check in within 24 hours. If it will not be you, say that person's name.</p>
+        <p class="muted">If a colleague sounds unsafe, call them instead of texting. Call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>.</p>
       </div>
 
       <div id="step4" class="step">
         <h3>Done</h3>
-        <p>That's the entire exercise. Five minutes. No action items required.</p>
+        <p>That's the entire exercise. Five minutes. The only follow up is the peer check in.</p>
         <p>If the case was especially hard, add: "Anyone who wants a longer check in can grab me after."</p>
 
         <div class="item"><p>How are you feeling now?</p>
@@ -505,10 +506,10 @@
 
     <details class="card" open style="margin-top:20px;">
           <summary>Why this works</summary>
-          <p>Burn care exposes our team to suffering, error, and loss every week. When those exposures go unspoken, they tend to resurface later as poor sleep, irritability, replaying the case, and burnout, often at home. Five minutes at work, with the people who were in the room, is the simplest and cheapest point to intervene.</p>
-          <p><strong>Naming it helps.</strong> Putting a feeling into words measurably calms the brain's alarm response to it.</p>
-          <p><strong>Peers are the support clinicians want most.</strong> Asked what would help after an adverse event, clinicians ranked a respected colleague to talk with above every other option.</p>
-          <p><strong>Leaders going first makes it safe.</strong> When the most senior person names what stuck, it shows everyone that speaking up carries no penalty, the foundation of psychological safety on any team.</p>
+          <p>Burn care exposes our team to suffering, error, and loss every week. When those exposures go unspoken, they may resurface later as poor sleep, irritability, replaying the case, and burnout, often at home. Five minutes at work, with the people who were in the room, may be a simple place to start.</p>
+          <p><strong>Naming it may help.</strong> Laboratory imaging research suggests that naming a feeling may dampen the brain's response to it.</p>
+          <p><strong>Colleagues matter.</strong> In a survey of 108 resident and attending physicians, 88% named physician colleagues as a potential source of support.</p>
+          <p><strong>Leaders going first may make it feel safer.</strong> When the most senior person names what stuck, it can show everyone that speaking up is welcome.</p>
           <p><strong>Talk about it at work.</strong> Talking about a case while it is still fresh may help keep it from following you home.</p>
           <p class="muted" style="margin-bottom:0;">What it is not: therapy, a review of what went wrong, or a retelling of the details. No one has to speak, and passing is always fine. <a href="#" onclick="showSection('references'); return false;" style="color:var(--primary);">See the evidence</a></p>
         </details>
@@ -526,7 +527,6 @@
               <option>Difficult case</option>
               <option>Dressing change</option>
               <option>Family meeting</option>
-              <option>Error or near miss</option>
               <option>Hostile patient or family</option>
               <option>End of teaching</option>
               <option>Other</option>
@@ -538,7 +538,7 @@
               <label><input type="radio" name="logLeader" value="no"><span>No</span></label>
             </div>
           </div>
-          <button class="secondary" onclick="logRound()">Log this round</button>
+          <button class="secondary" id="logSend" onclick="logRound()">Log this round</button>
           <div id="logMsg" class="msg"></div>
         </div>
 
@@ -554,7 +554,7 @@
         <li style="margin-bottom:10px;"><strong>During emergence and transport</strong>, attention stays on the patient. Airway, warmth, and hemodynamics come first; the conversation waits.</li>
         <li><strong>Right after handoff</strong> in the ICU or PACU, before anyone leaves for the next case, run the round below.</li>
       </ol>
-      <p style="margin-top:14px;"><strong>Who joins:</strong> everyone from the anesthesia team who was in the room, including attendings, CRNAs, SRNAs, residents, and medical students. Invite students by name; this may be their first major burn, and hearing a leader name what stuck gives them permission to do the same.</p>
+      <p style="margin-top:14px;"><strong>Who joins:</strong> everyone from the anesthesia team who was in the room, including attendings, CRNAs, SRNAs, residents, and medical students. Invite students to attend beforehand; this may be their first major burn. Never call on anyone by name during the round. Hearing a leader name what stuck may make it easier for them to do the same.</p>
       <p style="margin-bottom:0;"><strong>Who goes first:</strong> the most senior person present.</p>
     </details>
   </section>
@@ -566,7 +566,7 @@
     <p class="muted">A short visual game for your break after a hard case.</p>
     <div id="rs0" class="card">
       <h3>Why a game</h3>
-      <p>Hard moments from work are often stored as vivid pictures, which is why they can replay later. A visual puzzle played soon afterward competes for the same mental space, so the picture is stored less sharply.</p>
+      <p>Hard moments from work are often stored as vivid pictures, which is why they can replay later. A visual puzzle played soon afterward may compete for the same mental space, so the picture may come back less often.</p>
       <p>In a randomized trial, ICU staff briefly pictured one unwanted memory from work, then played a falling block game. A trained person guided the first session. They had fewer unwanted memories over the following weeks than staff who were still waiting to start. Two later trials with healthcare workers also found fewer unwanted memories.</p>
       <p class="muted">Optional and private. Nothing about the case is recorded.</p>
       <p>You'll play for 20 minutes. Stop anytime.</p>
@@ -574,7 +574,7 @@
     </div>
     <div id="rs1" class="card" style="display:none;">
       <h3>Is there a moment that keeps coming back to you?</h3>
-      <p>Picture it, just for a few seconds. If more than one comes to mind, choose one.</p>
+      <p>Picture it, just for a few seconds. If more than one comes to mind, choose one. If it feels too much, stop and use Talk to someone.</p>
       <p>If nothing comes, that's fine. You can still play.</p>
       <div class="timer" id="rsCueTimer">10</div>
       <p class="muted" style="text-align:center;">The game starts on its own.</p>
@@ -602,6 +602,7 @@
     <div id="rs3" class="card" style="display:none;">
       <h3>Well done</h3>
       <p id="rsDoneText"></p>
+      <p><strong>Are you all right to carry on?</strong> If not, use the button below to talk to someone.</p>
       <p>If the moment keeps coming back over the next few days, that is common and worth talking about. Support is always available under Talk to someone.</p>
       <button class="primary" onclick="showSection('resources')">Talk to someone</button>
       <button class="secondary" style="margin-left:8px;" onclick="resetIntro()">Back to start</button>
@@ -612,7 +613,7 @@
   <section id="hazards" class="section" style="display:none;">
     <button class="back" onclick="showSection('learn')">‹ Learn</button>
     <h1>Occupational hazards</h1>
-    <p class="muted">The main exposures in burn care. Naming them reduces their power.</p>
+    <p class="muted">The main exposures in burn care. Naming them may reduce their power.</p>
     <div class="hazard-grid">
       <div class="hazard-card" onclick="showHazard('suffering')">
         <h3>Suffering and loss</h3>
@@ -646,7 +647,7 @@
   <section id="rewards" class="section" style="display:none;">
     <button class="back" onclick="showSection('solo')">‹ On your own</button>
     <h1>Highlight reel</h1>
-    <p class="muted">Deliberately reconnecting with what is meaningful mitigates the hazards.</p>
+    <p class="muted">Deliberately reconnecting with what is meaningful may ease the hazards.</p>
     <div class="card">
       <h3>Treasure chest</h3>
       <p>After a hard exposure, open the chest. Inside are moments like the ones you have already lived: situations you handled well, feedback you received, skills you carry, and acts of integrity. Let them reset your perspective.</p>
@@ -719,7 +720,7 @@
         <textarea id="moText" maxlength="280" placeholder="Describe what happened, without names."></textarea>
       </label>
       <p class="muted" style="font-size:0.85rem;">Please leave out names and any patient details that could identify someone.</p>
-      <button class="primary" onclick="submitMoment()">Share anonymously</button>
+      <button class="primary" id="moSend" onclick="submitMoment()">Share anonymously</button>
       <div id="moMsg" class="msg"></div>
     </div>
     <div class="card">
@@ -769,6 +770,7 @@
       </div>
       <p style="margin-top:14px;"><strong>Available at no cost:</strong> short term therapy with an in network provider; 24/7 emotional support and help finding resources; guidance on legal and financial concerns; and support for stress, depression, anxiety, grief, parenting, eldercare, workplace conflict, and more.</p>
       <p class="muted" style="margin-bottom:0; font-size:0.9rem;">Tap an email address to request an appointment. A subject line is filled in; you decide how much to share.</p>
+      <p style="margin:12px 0 0;"><strong>Email is not for urgent help.</strong> If you need someone now, call or text <a href="tel:988">988</a> any time. In an emergency, call <a href="tel:911">911</a>. Optum also answers day and night at <a href="tel:+18664166586">866-416-6586</a>.</p>
     </div>
     <div class="card">
       <div class="resource" data-track="peer">
@@ -863,7 +865,7 @@
         <label class="field"><span>Role</span><select id="ciRole"></select></label>
       </div>
       <div id="ciItems"></div>
-      <button class="primary" style="margin-top:18px;" onclick="submitCheckin()">Submit check in</button>
+      <button class="primary" style="margin-top:18px;" id="ciSend" onclick="submitCheckin()">Submit check in</button>
       <div id="ciMsg" class="msg"></div>
     </details>
 
@@ -910,12 +912,13 @@
         <li>Dean W, Talbot S, Dean A. Reframing clinician distress: moral injury not burnout. <i>Fed Pract</i>. 2019;36(9):400-402.</li>
         <li>Scott SD, Hirschinger LE, Cox KR, et al. The natural history of recovery for the healthcare provider "second victim" after adverse patient events. <i>Qual Saf Health Care</i>. 2009;18(5):325-330. <a href="https://doi.org/10.1136/qshc.2009.032870" target="_blank" rel="noopener">doi:10.1136/qshc.2009.032870</a></li>
         <li>Edmondson A. Psychological safety and learning behavior in work teams. <i>Adm Sci Q</i>. 1999;44(2):350-383. <a href="https://doi.org/10.2307/2666999" target="_blank" rel="noopener">doi:10.2307/2666999</a></li>
+        <li>Hu YY, Fix ML, Hevelone ND, et al. Physicians' needs in coping with emotional stressors: the case for peer support. <i>Arch Surg</i>. 2012;147(3):212-217. <a href="https://doi.org/10.1001/archsurg.2011.312" target="_blank" rel="noopener">doi:10.1001/archsurg.2011.312</a></li>
       </ol>
     </div>
     <div class="card">
       <h3>Reset: imagery competing task</h3>
       <p class="muted">Basis for the brief reminder cue followed by a falling block game. Phoenix follows the published structure; it is not the licensed trial intervention.</p>
-      <ol class="refs" start="5">
+      <ol class="refs" start="6">
         <li>Holmes EA, James EL, Coode-Bate T, Deeprose C. Can playing the computer game "Tetris" reduce the build-up of flashbacks for trauma? A proposal from cognitive science. <i>PLoS One</i>. 2009;4(1):e4153. <a href="https://doi.org/10.1371/journal.pone.0004153" target="_blank" rel="noopener">doi:10.1371/journal.pone.0004153</a></li>
         <li>Iyadurai L, Blackwell SE, Meiser-Stedman R, et al. Preventing intrusive memories after trauma via a brief intervention involving Tetris computer game play in the emergency department: a proof-of-concept randomized controlled trial. <i>Mol Psychiatry</i>. 2018;23(3):674-682. <a href="https://doi.org/10.1038/mp.2017.23" target="_blank" rel="noopener">doi:10.1038/mp.2017.23</a></li>
         <li>Ramineni V, Millroth P, Iyadurai L, et al. Treating intrusive memories after trauma in healthcare workers: a Bayesian adaptive randomised trial developing an imagery-competing task intervention. <i>Mol Psychiatry</i>. 2023;28(7):2985-2994. <a href="https://doi.org/10.1038/s41380-023-02062-7" target="_blank" rel="noopener">doi:10.1038/s41380-023-02062-7</a></li>
@@ -929,14 +932,14 @@
     <div class="card">
       <h3>Highlight reel: treasure chest and Match the moments</h3>
       <p class="muted">Supports the use of concrete, specific moments rather than generic positive statements, and team sourced content.</p>
-      <ol class="refs" start="13">
+      <ol class="refs" start="14">
         <li>Wood JV, Perunovic WQE, Lee JW. Positive self-statements: power for some, peril for others. <i>Psychol Sci</i>. 2009;20(7):860-866. <a href="https://doi.org/10.1111/j.1467-9280.2009.02370.x" target="_blank" rel="noopener">doi:10.1111/j.1467-9280.2009.02370.x</a></li>
       </ol>
     </div>
     <div class="card">
       <h3>Measurement and data</h3>
-      <p class="muted">Phoenix check in and before and after ratings are original items and have not been validated. Data collection is turned off, and nothing is sent to anyone. REDCap is a research data system that a future study could use. The rating of how a person feels before each Impact Round is supported by evidence that naming feelings itself reduces distress.</p>
-      <ol class="refs" start="14">
+      <p class="muted">Phoenix check in and before and after ratings are original items and have not been validated. Data collection is turned off, and nothing is sent to anyone. REDCap is a research data system that a future study could use. The rating of how a person feels before each Impact Round draws on this idea: laboratory imaging research suggests that naming a feeling may dampen the brain's response to it.</p>
+      <ol class="refs" start="15">
         <li>Lieberman MD, Eisenberger NI, Crockett MJ, Tom SM, Pfeifer JH, Way BM. Putting feelings into words: affect labeling disrupts amygdala activity in response to affective stimuli. <i>Psychol Sci</i>. 2007;18(5):421-428. <a href="https://doi.org/10.1111/j.1467-9280.2007.01916.x" target="_blank" rel="noopener">doi:10.1111/j.1467-9280.2007.01916.x</a></li>
         <li>Harris PA, Taylor R, Thielke R, Payne J, Gonzalez N, Conde JG. Research electronic data capture (REDCap): a metadata-driven methodology and workflow process for providing translational research informatics support. <i>J Biomed Inform</i>. 2009;42(2):377-381. <a href="https://doi.org/10.1016/j.jbi.2008.08.010" target="_blank" rel="noopener">doi:10.1016/j.jbi.2008.08.010</a></li>
       </ol>
@@ -944,7 +947,7 @@
     <div class="card">
       <h3>Validated instruments considered for future phases</h3>
       <p class="muted">Not currently administered; licensing or permission would be obtained before use.</p>
-      <ol class="refs" start="16">
+      <ol class="refs" start="17">
         <li>Trockel M, Bohman B, Lesure E, et al. A brief instrument to assess both burnout and professional fulfillment in physicians: reliability and validity, including correlation with self-reported medical errors, in a sample of resident and practicing physicians. <i>Acad Psychiatry</i>. 2018;42(1):11-24. <a href="https://doi.org/10.1007/s40596-017-0849-3" target="_blank" rel="noopener">doi:10.1007/s40596-017-0849-3</a></li>
         <li>Mantri S, Lawson JM, Wang Z, Koenig HG. Identifying moral injury in healthcare professionals: the Moral Injury Symptom Scale-HP. <i>J Relig Health</i>. 2020;59(5):2323-2340. <a href="https://doi.org/10.1007/s10943-020-01065-w" target="_blank" rel="noopener">doi:10.1007/s10943-020-01065-w</a></li>
         <li>Hughes ME, Waite LJ, Hawkley LC, Cacioppo JT. A short scale for measuring loneliness in large surveys: results from two population-based studies. <i>Res Aging</i>. 2004;26(6):655-672. <a href="https://doi.org/10.1177/0164027504268574" target="_blank" rel="noopener">doi:10.1177/0164027504268574</a></li>
@@ -960,7 +963,7 @@
   Developed by Michael S. Kutner, MD, Director of Burn Anesthesia, Connecticut Burn Center, and Coordinator, Yale Anesthesiology Residency Burn Elective<br>
   <a href="#" onclick="showSection('about'); return false;">About</a> · <a href="#" onclick="showSection('references'); return false;">References</a> · <a href="#" onclick="openDisclaimer(); return false;">Disclaimer</a> · <a href="#" onclick="reportProblem(); return false;">Report a problem</a><br>
   <a href="./">Back to the two doors</a><br>
-  Version 2.4, updated December 26, 2026
+  Version 2.5, updated December 27, 2026
 </footer>
 
 <div class="match-show" id="disclaimer" hidden onclick="if (event.target === this) closeDisclaimer()">
@@ -1147,17 +1150,18 @@
       after.after(note(text));
     };
     const share = document.getElementById('shareCard');
-    off(share, share.querySelector('h3'), 'Not open yet. There is no way to receive moments right now.');
+    off(share, share.querySelector('h3'), 'Not open yet. Nothing is sent.');
     const log = document.getElementById('logCard');
-    off(log, log.querySelector('.muted'), 'Not open yet. Rounds are not being logged right now.');
+    off(log, log.querySelector('.muted'), 'Not open yet. Nothing is sent or saved.');
     const tile = document.getElementById('shareTile');
     tile.disabled = true;
     tile.classList.add('is-off');
     tile.querySelector('p').textContent = 'Not open yet.';
     const save = document.getElementById('feelSave');
-    save.disabled = true;
-    save.classList.add('off-field');
-    save.after(note('Saving is off for now. You can still use the scale to notice how you feel.'));
+    // A button that does nothing is hidden, not grayed out.
+    [save, document.getElementById('moSend'), document.getElementById('logSend')].forEach(b => { b.style.display = 'none'; });
+    document.getElementById('ciSend').after(note('Nothing is sent. Only your date, timepoint, and score are kept, on this device.'));
+    save.after(note('Nothing is sent or saved. You can still use the scale to notice how you feel.'));
     ['ciSite', 'ciRole'].forEach(id => {
       const f = document.getElementById(id);
       f.disabled = true;

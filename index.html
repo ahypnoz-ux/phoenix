@@ -126,6 +126,7 @@ footer .more{color:var(--ink);font-size:17px}
 .add b{font:400 21px/1.3 Georgia,serif;color:#ffb878}
 .add p{font:italic 400 18px/1.45 Georgia,serif}
 .add p:last-child{font:400 15px/1.4 inherit;font-family:inherit;font-style:normal;color:var(--soft);margin-top:4px}
+.swap.ask{min-height:0;font:inherit;color:#9cc6f5;padding:8px 0}
 .swap{justify-self:start;background:none;border:0;padding:0;min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:16px}
 </style>
 <section class="step" id="s-pick" hidden>
@@ -145,7 +146,7 @@ footer .more{color:var(--ink);font-size:17px}
 <section class="step" id="s-cue" hidden>
   <button class="back">‹ Back to the doors</button>
   <h1 tabindex="-1">Is there a moment that keeps coming back to you?</h1>
-  <p>Picture it, just for a few seconds. If more than one comes to mind, choose one.</p>
+  <p>Picture it, just for a few seconds. If more than one comes to mind, choose one. If it feels too much, stop and use Talk to someone.</p>
   <p>If nothing comes, that's fine. You can still play.</p>
   <button class="go" id="b-cue">Start the game</button>
   <p class="fine">The game starts next. You'll play for 20 minutes. Stop anytime.</p>
@@ -189,6 +190,7 @@ body.playing footer{display:none}
   <h1 tabindex="-1">You don't have to forget what happened. The goal is for it to stop interrupting you.</h1>
   <p>Most of us try to push hard pictures away, and they tend to come back. If you brought one up today, you did something different. You pictured it briefly, then gave your mind's eye a job. That may help it return less often.</p>
   <p>If it keeps coming back over the next few days, that is common and worth talking about.</p>
+  <p><b>Are you all right to carry on?</b> If not, <button class="swap ask" id="b-ask" type="button">talk to someone</button>.</p>
   <button class="go" id="b-lesson">Next</button>
   <details class="why"><summary>See the studies</summary>
     <p>In three trials, healthcare workers briefly pictured one unwanted memory, then played Tetris for about 20 minutes. Weeks later, they had fewer unwanted memories than the comparison groups. A trained person guided their first session. Playing alone from the start has not been shown to work as well, and the game in Phoenix has not been tested in a trial.</p>
@@ -247,7 +249,7 @@ body.playing footer{display:none}
     <p><b>At sign out,</b> before the patient leaves the room, the attending or CRNA says one sentence: "This was a hard one; let's take five minutes after handoff."</p>
     <p><b>During emergence and transport,</b> attention stays on the patient. Airway, warmth, and hemodynamics come first. The conversation waits.</p>
     <p><b>Right after handoff</b> in the ICU or PACU, gather before anyone leaves for the next case.</p>
-    <p><b>Who joins:</b> everyone from the team who was in the room, including residents, SRNAs, and medical students. Invite students by name. This may be their first major burn.</p>
+    <p><b>Who joins:</b> everyone from the team who was in the room, including residents, SRNAs, and medical students. Invite students to attend beforehand; this may be their first major burn. Never call on anyone by name during the round.</p>
     <p><b>Who goes first:</b> the most senior person present.</p>
   </details>
 </section>
@@ -270,7 +272,7 @@ body.playing footer{display:none}
 </section>
 <section class="step" id="s-after" hidden>
   <h1 tabindex="-1">Thank you for leading.</h1>
-  <p>Now send your team the link. Copy this message, paste it into a text, and change the words to sound like you.</p>
+  <p>Now send your team the link. Copy this message, paste it into a text, and change the words to sound like you. Leave out any patient details.</p>
   <button class="go" id="b-copy">Copy the message</button>
   <p class="fine" id="copied" role="status"></p>
   <p class="say" id="msg">I'm glad we were there together today. Hard moments can come back later as pictures in your mind. Phoenix has a game that may help them come back less often. This link takes you right to it and explains how it works. Play only if you feel like it, and stop anytime. https://ahypnoz-ux.github.io/phoenix/#on-my-own</p>
@@ -281,9 +283,9 @@ body.playing footer{display:none}
     <p>If you are worried about someone's safety, do not leave them alone. Call 988 or 911.</p>
   </div>
   <details class="why"><summary>Why does this work?</summary>
-    <p><b>Naming it helps.</b> Putting a feeling into words measurably calms the brain's alarm response to it.</p>
-    <p><b>Peers are the support clinicians want most.</b> Asked what would help after an adverse event, clinicians ranked a respected colleague to talk with above every other option.</p>
-    <p><b>Leaders going first makes it safe.</b> When the most senior person names what stuck, it shows everyone that speaking up carries no penalty.</p>
+    <p><b>Naming it may help.</b> Laboratory imaging research suggests that naming a feeling may dampen the brain's response to it.</p>
+    <p><b>Colleagues matter.</b> In a survey of 108 resident and attending physicians, 88% named physician colleagues as a potential source of support.</p>
+    <p><b>Leaders going first may make it feel safer.</b> When the most senior person names what stuck, it can show everyone that speaking up is welcome.</p>
     <p><b>Talking about it at work</b> may help keep it from following you home.</p>
     <p>This is not therapy, a review of what went wrong, or a retelling of the details.</p>
   </details>
@@ -303,6 +305,7 @@ body.playing footer{display:none}
 #s-talk ul{margin:0;padding-left:20px;color:#dbe2e8;display:grid;gap:6px}
 </style>
 <style>
+.ln{color:#9cc6f5}
 #texts>*{margin:0 0 14px}
 #texts>.txt+p{margin-top:24px}
 #texts .txt p{margin:0}
@@ -333,7 +336,7 @@ body.playing footer{display:none}
     <div class="who"><b>Optum, any time</b><span>For Yale University faculty, staff, and people in their household. Call day or night and ask to speak with a counselor.</span><a href="tel:+18664166586">866-416-6586</a></div>
     <div class="who"><b>Rebecca Colasanto, LCSW</b><span>Dedicated consultant for Yale School of Medicine, 300 George St</span><a href="mailto:Rebecca_Colasanto@Optum.com?subject=Appointment%20request">Rebecca_Colasanto@Optum.com</a></div>
     <div class="who"><b>Amy Sceery, PhD</b><span>205 Whitney Ave</span><a href="mailto:amy_sceery@optum.com?subject=Appointment%20request">amy_sceery@optum.com</a></div>
-    <p class="fine">An email may not be answered at night. If you need someone now, call or text 988.</p>
+    <p><b>Email is not for urgent help.</b> If you need someone now, call or text <a class="ln" href="tel:988">988</a> any time. In an emergency, call <a class="ln" href="tel:911">911</a>. Optum also answers day and night at <a class="ln" href="tel:+18664166586">866-416-6586</a>.</p>
     <details class="why"><summary>What Optum can help with</summary>
       <p>Short term therapy with an in network provider, 24/7 emotional support, and help finding resources. Guidance on legal and financial concerns. Support for stress, depression, anxiety, grief, parenting, eldercare, workplace conflict, and more. Sessions of one hour are recommended.</p>
     </details>
@@ -377,7 +380,7 @@ body.playing footer{display:none}
   <p class="care">Phoenix is not a substitute for professional care.</p>
   <p>Developed by Michael S. Kutner, MD</p>
   <p class="fl"><a href="full.html#about">About</a><a href="full.html#references">References</a><a href="full.html#disclaimer">Disclaimer</a><a href="full.html#about">Report a problem</a></p>
-  <p>Version 2.4, updated December 26, 2026</p>
+  <p>Version 2.5, updated December 27, 2026</p>
 </footer>
 </div>
 
@@ -410,9 +413,9 @@ $('b-talkback').onclick=()=>show(before);
 // The leader's five minutes
 const ROUND=[
  {h:'You go first',b:[]},
- {h:'Invite the others',b:[['say','"Same question for everyone else: one thing that stuck from today or this case. No need to explain it or solve anything. Just name it."'],['me','Do not call on anyone or press them to talk. If someone goes long, say, "Got it, thanks," and move on.'],['lead','If no one speaks, wait about ten seconds, then say:'],['say','"Quiet is fine. It often takes a while to know how we feel."'],['more','Other ways to ask','"What was harder than you expected?"','"What did someone here do that helped?"']]},
+ {h:'Invite the others',b:[['say','"Same question for everyone else. Share one thing that stuck if you want to. No need to explain it or solve anything. Passing is fine, and we won\'t discuss what happened clinically."'],['me','Do not call on anyone or press them to talk. If someone goes long, say, "Got it, thanks," and move on.'],['lead','If no one speaks, wait about ten seconds, then say:'],['say','"Quiet is fine. It often takes a while to know how we feel."'],['more','Other ways to ask','"What was harder than you expected?"','"What did someone here do that helped?"']]},
  {h:'Tell them about the game',b:[['say','"Pictures from today may come back later. There is a game in Phoenix that may help. You picture the hardest moment for a few seconds, then you play. Turning and fitting the shapes keeps your mind\'s eye busy, so that picture may come back less often. Play it on your own, today or tonight, and stop anytime."'],['me','This takes about 30 seconds. No one plays now.']]},
- {h:'Close',b:[['say','"Thank you. We don\'t have to forget what happened. The goal is for it to stop interrupting us. I\'ll text you the link. If today stays with you, come find me, or tap \'Talk to someone.\'"'],['me','Then let people go. There is nothing to fix or decide. If someone looks upset, stay with them first.']]}
+ {h:'Close',b:[['say','"Thank you. We don\'t have to forget what happened. The goal is for it to stop interrupting us. I\'ll text you the link. If today stays with you, come find me, or tap \'Talk to someone.\'"'],['lead','Then name who will check in with each person within 24 hours. For example:'],['say','"I will check in with each of you by this time tomorrow."'],['me','If a colleague sounds unsafe, call them instead of texting. Call or text 988, or call 911.'],['me','Then let people go. There is nothing to fix or decide. If someone looks upset, stay with them first.']]}
 ];
 const FIRST=[
  ['The patient died',"We lost our patient today, and I'm carrying that. I keep going back to the moment we stopped.|I also saw how hard this team tried. That's what stuck with me."],
@@ -463,7 +466,7 @@ $('b-why').onclick=()=>show('s-cue');
 $('b-cue').onclick=()=>{show('s-game');play()};
 $('b-lesson').onclick=()=>toChest();
 $('b-chest').onclick=$('b-past').onclick=()=>show('s-end');
-$('b-endtalk').onclick=()=>show('s-talk');
+$('b-ask').onclick=$('b-endtalk').onclick=()=>show('s-talk');
 $('b-done').onclick=()=>show('');
 
 // The falling block game, from the live app
